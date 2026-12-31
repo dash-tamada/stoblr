@@ -14,7 +14,6 @@ export const FLAT = tones({ "--s1": "#b3b5ae", "--s2": "#bbbdb5", "--s3": "#c3c5
 export const GRADED = tones({ "--s1": "#ff9a5c", "--s2": "#ffb672", "--s3": "#ffd79c", "--sun": "#fff6d8", "--h1": "#d26a5a", "--h2": "#1c5966", "--w1": "#1a8595", "--w2": "#126e7d", "--gl": "#ffe3b0", "--bk": "#0a2d36", "--fig": "#061b21" });
 
 export const LAKE = { id: "hc-lake", w: 2740, h: 590 };
-export const STREET = { id: "hc-street", w: 1000, h: 470 };
 export const CORAL = "#e8705a", TEAL = "#17808f", SAND = "#ffd79c", NIGHT = "#0a2d36";
 
 const FIG = "var(--fig)", GL = "var(--gl)", BK = "var(--bk)";
@@ -61,9 +60,10 @@ function Shop({ x, w, h, c, side, lit = SAND }: { x: number; w: number; h: numbe
     </g>
   );
 }
-function Street() {
+/** The street the episode rides down, 1000 x 470. */
+export function StreetArt() {
   return (
-    <g id={STREET.id}>
+    <g>
       <rect width={1000} height={470} fill={SAND} />
       <circle cx={690} cy={96} r={54} fill="#fff6d8" />
       <path d="M0 400V210H70V150H150V230H250V120H320V190H420V90H500V200H600V160H700V230H760V130H850V200H930V110H1000V400Z" fill="#ffb672" />
@@ -81,7 +81,7 @@ function Street() {
 
 /** Put once on the page; everything else points at it. */
 export function Reels() {
-  return <svg width={0} height={0} style={{ position: "absolute" }} aria-hidden="true"><defs><Lake /><Street /></defs></svg>;
+  return <svg width={0} height={0} style={{ position: "absolute" }} aria-hidden="true"><defs><Lake /></defs></svg>;
 }
 export const LakeView = ({ grade }: { grade: Tones }) => <use href={`#${LAKE.id}`} style={grade} />;
 

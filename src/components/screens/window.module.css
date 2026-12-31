@@ -1,4 +1,4 @@
-/* The frame all three product screens share. Everything inside sizes itself to the slot, not the page. */
+/* The frame the product screens share. Everything inside sizes itself to the slot, not the page. */
 .slot { container: screen / inline-size; margin: 0; }
 .win {
   --panel: #171714;

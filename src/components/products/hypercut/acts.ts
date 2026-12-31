@@ -1,4 +1,4 @@
-import { clamp, DRIFT, ease, FRAME_Y, frameParts, KEYS, mix, rampY, SAID, SHAPES, span, TRACKS, type ShotName } from "./plan";
+import { ease, mix, SAID, span, type ShotName } from "./plan";
 
 /**
  * What each picture does as the playhead crosses it. Every act is a plain function of where the
@@ -27,46 +27,6 @@ export function direct(svg: SVGSVGElement, name: ShotName, snip: (id: string, do
   const num = (el: SVGElement, key: string) => Number(el.dataset[key]);
 
   switch (name) {
-    case "tracks": {
-      const rows = TRACKS.map(([, , a, b], i) => {
-        const row = svg.querySelector<SVGElement>(`[data-row="${i}"]`)!;
-        return { i, a, b, row, waste: all("waste", row)[0], right: all("right", row)[0] };
-      });
-      return (x) => rows.forEach(({ i, a, b, row, waste, right }) => {
-        put(row, `translateX(${n((1 - ease(span(x, -500 + i * 34, -190 + i * 34))) * (150 + i * 85))}px)`);
-        const drop = span(x, b + 6, b + 78), shut = ease(span(x, b + 34, b + 118));
-        put(waste, `translate(${n(-drop * 14)}px,${n(drop * drop * 86)}px)`); fade(waste, 1 - drop);
-        put(right, `translateX(${n(shut * (a - b + 5))}px)`);
-        snip(`t${i}`, x > b + 6);
-      });
-    }
-    case "keys": {
-      const rider = all("rider")[0], keys = all("key");
-      return (x) => {
-        const at = clamp(x, KEYS[0][0], KEYS[3][0]), y = rampY(at), slope = rampY(at + 6) - rampY(at - 6);
-        put(rider, `translate(${n(at)}px,${n(y)}px) rotate(${n(clamp(slope * 1.3, -14, 14))}deg)`);
-        keys.forEach((k, i) => put(k, `scale(${(0.72 + 0.28 * spring(span(x, KEYS[i][0] - 14, KEYS[i][0] + 70)) + 0.34 * Math.sin(Math.PI * span(x, KEYS[i][0] - 30, KEYS[i][0] + 70))).toFixed(3)})`));
-      };
-    }
-    case "multicam": {
-      const cams = all("cam"), sync = all("sync")[0], picks = all("pick");
-      return (x) => {
-        cams.forEach((c, i) => put(c, `translateX(${n(DRIFT[i] * (1 - spring(span(x, 60 + i * 46, 210 + i * 46))))}px)`));
-        fade(sync, span(x, 262, 300));
-        picks.forEach((p) => fade(p, span(x, num(p, "x") + 40, num(p, "x") + 56)));
-        snip("sync", x > 262);
-      };
-    }
-    case "reel": {
-      const plank = all("plank")[0], film = all("film")[0], roll = all("roll")[0];
-      return (x) => {
-        const small = ease(span(x, 120, 250)), level = spring(span(x, 170, 380));
-        put(plank, `translate(220px,390px) rotate(${n(mix(-11.5, 0, level))}deg)`);
-        put(film, `translate(-110px,-10px) scale(${mix(1, 0.42, small).toFixed(3)})`);
-        put(roll, `translateY(-134px) rotate(${n(x * 0.32)}deg)`);
-      };
-    }
-
     case "delete":
     case "fillers": {
       const words = SAID.filter((w) => w.shot === name).map((w) => {
@@ -102,15 +62,6 @@ export function direct(svg: SVGSVGElement, name: ShotName, snip: (id: string, do
         words.forEach((w, k) => { fade(w, k !== i ? 0 : k ? 1 : span(heard, 0.12, 0.5)); if (!k) put(w, tall(410, 0.2 + 0.8 * heard)); });
       };
     }
-    case "laptop": {
-      const heard = all("heard"), typed = all("typed");
-      return (x) => heard.forEach((h, i) => {
-        const t = span(x, num(h, "x"), num(h, "x") + num(h, "w"));
-        fade(h, t < 1 ? 1 : 0); put(h, `translateX(${n(num(h, "w") * t)}px) scale(${(1 - t).toFixed(3)},1)`);
-        put(typed[i], `scale(${t.toFixed(3)},1)`);
-      });
-    }
-
     case "wheels": {
       const rings = all("ring"), pucks = all("puck"), scope = all("scope");
       const to: [number, number, number][] = [[-22, 24, -70], [18, -14, 50], [30, -26, 120]];
@@ -154,20 +105,6 @@ export function direct(svg: SVGSVGElement, name: ShotName, snip: (id: string, do
       };
     }
 
-    case "reframe": {
-      const follow = all("follow")[0], bob = all("bob")[0], wheels = all("wheel"), frame = all("frame");
-      const cuts = [470, 610, 740];
-      return (x) => {
-        const at = clamp(x, 350, 808);
-        let [w, h] = SHAPES[0];
-        cuts.forEach((c, i) => { const e = spring(span(x, c - 34, c + 62)); w = mix(w, SHAPES[i + 1][0], e); h = mix(h, SHAPES[i + 1][1], e); });
-        put(follow, `translate(${n(at)}px,430px)`);
-        put(bob, `translateY(${n(-Math.abs(Math.sin(at / 34)) * 5)}px)`);
-        wheels.forEach((o) => put(o, `rotate(${n((at / 31) * 57.3)}deg)`));
-        frameParts({ x: at, y: FRAME_Y, w, h }, { w: 1000, h: 470 }).forEach((t, i) => put(frame[i], t));
-        cuts.forEach((c, i) => snip(`f${i}`, x > c - 10));
-      };
-    }
     case "sources": {
       const slices = all("slice");
       return (x) => slices.forEach((s, i) => {
@@ -182,13 +119,6 @@ export function direct(svg: SVGSVGElement, name: ShotName, snip: (id: string, do
         const e = ease(span(x, i * 128 - 20, i * 128 + 130)), turned = e > 0.5, wide = Math.max(0.02, Math.abs(1 - 2 * e)).toFixed(3);
         fade(k, turned ? 1 : 0); fade(blank[i], turned ? 0 : 1);
         put(k, `scale(${wide},1)`); put(blank[i], `scale(${wide},1)`);
-      });
-    }
-    case "calendar": {
-      const posts = all("post");
-      return (x) => posts.forEach((p) => {
-        const at = num(p, "x") * 0.37 + num(p, "y") * 14 - 70, e = span(x, at, at + 90);
-        fade(p, e * 3); put(p, `translateY(${n((1 - spring(e)) * -90)}px)`);
       });
     }
   }

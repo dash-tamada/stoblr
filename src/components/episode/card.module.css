@@ -1,0 +1,15 @@
+/* Both cards take their width from where they are put; everything inside is a share of it. */
+.reel, .square { container-type: inline-size; position: relative; width: 100%; overflow: hidden; }
+.reel { aspect-ratio: 9 / 16; border-radius: 9% / 5.0625%; background: #061b21; }
+.square { aspect-ratio: 1; border-radius: 5%; background: #1c3644; }
+.pic { position: absolute; left: 0; top: 0; height: 100%; max-width: none; }
+.over, .band { font-weight: 880; font-stretch: 66%; letter-spacing: -0.004em; word-spacing: 0.06em; text-align: center; white-space: nowrap; }
+.over span, .band span { display: block; }
+.over { position: absolute; left: 0; right: 0; bottom: 13.5%; font-size: 14.6cqw; line-height: 1.12; color: #fffdf0; paint-order: stroke; -webkit-text-stroke: 1.7cqw #0b0b0b; }
+.over span:first-child, .band span:first-child { color: #ffee2e; }
+.band { position: absolute; inset: 0 0 auto; display: grid; align-content: center; height: 21.4%; font-size: 8.7cqw; line-height: 1.06; color: #fffdf0; }
+.panel { position: absolute; left: 1.6%; right: 1.6%; bottom: 1.6%; height: 76.9%; border-radius: 3.6cqw; overflow: hidden; background: #061b21; }
+/* these scripts have no narrow cut, and need the height */
+.over:not([lang="en"]), .band:not([lang="en"]) { font-family: "Nirmala UI", "Noto Sans Telugu", "Noto Sans Devanagari", "Kohinoor Telugu", "Kohinoor Devanagari", sans-serif; font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
+.over:not([lang="en"]) { font-size: 12.4cqw; line-height: 1.32; }
+.band:not([lang="en"]) { font-size: 7.4cqw; line-height: 1.24; }

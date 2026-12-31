@@ -26,7 +26,7 @@ export function Footer() {
   return (
     <footer id="contact" className="end" data-scene="end" data-tone="ink">
       <h2 data-lines>Tell us what slows your day down.</h2>
-      <p>If one of our products fits, we'll show you. If none does, we'll say so.</p>
+      <p>We make more than you see here. If one of our products fits, we'll show you. If none does, we'll say so.</p>
       <CueLink className="btn btn-big" href={`mailto:${SITE.email}`}>{SITE.email}</CueLink>
       <nav aria-label="Products" className="end-links">
         {PRODUCTS.map((p) => <Link key={p.slug} className={`on-${p.slug}`} href={`/products/${p.slug}/`}>{p.name}</Link>)}

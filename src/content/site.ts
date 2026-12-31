@@ -7,7 +7,7 @@ export const SITE = {
   url: "",
   title: "Stoblr: the software companies run their day on",
   description:
-    "Stoblr makes three products: DASH to run the office, HyperCut to edit video, and TM360 to see how work computers are used.",
+    "DASH runs the office, HyperCut turns long videos into reels, and TM360 shows how work computers are used. Those are just a few of the products Stoblr makes.",
 } as const;
 
 export type Slug = "dash" | "hypercut" | "tm360";
@@ -21,12 +21,13 @@ export type Product = {
   intro: string;
   mood: "tiles" | "cut" | "scan";
   groups: { title: string; items: string[] }[];
-  facts: { label: string; value: string }[];
+  facts?: { label: string; value: string }[];
   /** The whole product in one paragraph. Every product page ends on it. */
   about: string;
   link?: { label: string; href: string };
 };
 
+/** The products shown on the site. Stoblr makes more than these, so no copy should count them or call them the full list. */
 export const PRODUCTS: Product[] = [
   {
     slug: "dash",
@@ -42,11 +43,6 @@ export const PRODUCTS: Product[] = [
       { title: "Work", items: ["Tasks with start and submit", "Meeting rooms by the slot", "Shooting locations", "Equipment", "Booking people for a job"] },
       { title: "The building", items: ["Service desk tickets", "Visitors at reception", "Announcements, including lobby screens", "Chat, groups and calls", "TM360 device activity, inside DASH"] },
     ],
-    facts: [
-      { label: "Runs on", value: "Any browser, with a phone app" },
-      { label: "Who sees what", value: "Set by role, department and company" },
-      { label: "Record keeping", value: "Every change logged with who and when" },
-    ],
     about:
       "DASH is one app for everything an office asks for, approves and keeps track of. People clock in, apply for leave, check their shifts and get their payslips. Vendors are verified and paid, branches raise purchase orders, and petty cash and subscriptions are tracked. Teams assign tasks and book meeting rooms, equipment, shooting locations and crew. Reception signs in visitors, the service desk takes tickets, and chat, calls and announcements are built in. It runs in any browser and has a phone app. Each person sees what their role, department and company allow, and every change is logged with who made it and when.",
     link: { label: "Sign in to DASH", href: "https://dash.tamadamedia.in" },
@@ -54,24 +50,19 @@ export const PRODUCTS: Product[] = [
   {
     slug: "hypercut",
     name: "HyperCut",
-    job: "Edits video",
-    headline: "Delete the word and the video cuts itself.",
+    job: "Turns long videos into reels",
+    headline: "One long video in. A week of reels out.",
     intro:
-      "HyperCut is a full video editor for Windows and Mac. Cut on a timeline, or read the transcript and take words out like you would in a document. Captions, reframing and posting are in the same app.",
+      "HyperCut goes through the whole episode, finds the moments worth sharing, and cuts them into vertical reels and square Facebook cuts. Each one gets a title in your language and a day to go out.",
     mood: "cut",
+    /* what else is in the app, after the reels: one line for each picture on the timeline */
     groups: [
-      { title: "Cut", items: ["Unlimited video and audio tracks", "Keyframes, speed ramps, masks and tracking", "Multicam, synced by sound", "Proxies for heavy footage"] },
-      { title: "Cut by text", items: ["Delete words to cut the video", "Remove filler words and long pauses", "Captions in 25 languages, including Telugu, Hindi and Tamil", "Speech is turned into text on your own computer"] },
-      { title: "Finish", items: ["Colour wheels, curves, LUTs and scopes", "Mixer, noise reduction and loudness targets", "Titles and motion templates", "Swaps projects with Premiere Pro and DaVinci Resolve by XML"] },
-      { title: "Publish", items: ["Reframe to 9:16, 1:1 or 4:5 and follow the action", "Reels cut from several live sources at once", "Fonts, colours and logo saved per channel", "A posting calendar for every channel"] },
-    ],
-    facts: [
-      { label: "Runs on", value: "Windows and Mac" },
-      { label: "Access", value: "Google sign-in, approved by an admin" },
-      { label: "Updates", value: "Installs new versions by itself" },
+      { title: "Live", items: ["Watches live channels and cuts a reel as it happens", "Every channel keeps its own logo, fonts and colours"] },
+      { title: "Edit", items: ["A full editor too: delete a word and the video closes up", "Long pauses and umms come out in one go", "Subtitles in the language you ask for"] },
+      { title: "Finish", items: ["Black-and-white footage, back in colour", "Clean voices and steady volume in one click", "Titles and motion templates", "Projects move to and from Premiere Pro and DaVinci Resolve"] },
     ],
     about:
-      "HyperCut is a full video editor for Windows and Mac. Cut on a timeline with as many tracks as you need, or delete words from the transcript and the video follows. It turns speech into text on your own computer, takes out filler words and long pauses, and makes captions in 25 languages, including Telugu, Hindi and Tamil. Colour, sound, titles and motion are finished in the same app, and projects move to and from Premiere Pro and DaVinci Resolve. Then it reframes the video for each channel and puts it on a posting calendar. You sign in with Google once an admin approves you, and new versions install by themselves.",
+      "HyperCut turns long videos into posts. Give it a full episode, an interview or a link, and it goes through the whole thing once. It leaves out the ads, intros and credits, picks the moments that stand on their own, and tells you why it chose each one. They come back as vertical reels and square Facebook cuts, opening on their best few seconds, with the speaker kept in frame and a title in your language. Check them, change what you like, then schedule them to YouTube, Facebook and Instagram, or let a queue work through a folder overnight. The same app cuts reels from live channels, colours black-and-white footage, writes subtitles and chapters, and has a full editor for Windows and Mac. You sign in with Google once an admin approves you.",
     link: { label: "Download HyperCut", href: "https://hypercut-dash8.vercel.app/" },
   },
   {

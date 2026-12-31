@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { FACE } from "@/brand/geometry";
-import { B, C, C2, Case, Cat, EYE, G, K, K2, L, Lamp, Person, R, SHEET, Tree, V, Wave } from "./kit";
+import { B, C, C2, Case, Cat, EYE, G, K, K2, L, Lamp, Person, R, SHEET, Tree, V } from "./kit";
 import css from "./Day.module.css";
 
 /*
@@ -190,10 +190,15 @@ function Lake({ withVan }: { withVan?: boolean }) {
       <CameraRig x={420} /><Person x={380} hair="bun" top={K} arms={[[6, -70, 20, -66, 34, -72]]} />
       <Person x={520} y={372} hair="phones" hairC={K} top={K} arms={[[4, -72, 16, -96, 4, -114], [4, -72, 24, -98, 26, -126]]} />
       <L d="M496 273L648 190" w={5} /><path transform="translate(-1 22)" d="M640 164q22 -16 30 -4q4 12 -22 20z" fill={K} />
-      {/* the monitor cart: two takes sliding into sync */}
+      {/* the monitor cart: the wide shot, and the upright frame a reel will be cut from */}
       <g transform="translate(58 214)">
         <L d="M26 176L36 84M126 176L116 84M20 140H132" w={5} /><circle cx={26} cy={178} r={8} fill={K} /><circle cx={126} cy={178} r={8} fill={K} />
-        <R x={0} y={0} w={152} h={90} r={9} /><svg x={8} y={8} width={136} height={74}><g data-wave="a"><Wave x={8} y={20} c={C} /></g><g data-wave="b"><Wave x={8} y={54} c={B} /></g></svg>
+        <R x={0} y={0} w={152} h={90} r={9} /><svg x={8} y={8} width={136} height={74}>
+          <R x={0} y={0} w={136} h={74} f={C} /><path d="M0 52V40Q18 26 40 36Q62 22 86 36Q112 24 136 38V52Z" fill={C2} /><R x={0} y={52} w={136} h={22} /><path d="M14 60h26M52 66h30M104 61h22" stroke={B} strokeWidth={3} strokeLinecap="round" />
+          <path d="M20 50h32q-2 7 -8 7h-16q-6 0 -8 -7zM38 49V24q14 8 12 22z" fill={K} />
+          <path d="M80 26Q82 9 98 8Q114 9 116 26Q110 21 104 26Q98 21 92 26Q86 21 80 26Z" fill={K} /><L d="M103 50V20" w={2} /><Person x={96} y={56} s={0.36} hair="long" top={B} arms={[[6, -70, 18, -62, 18, -76]]} />
+          <g data-frame><rect x={78} y={3} width={39} height={68} rx={4} fill="none" stroke={B} strokeWidth={5} /></g>
+        </svg>
       </g>
       {/* kite */}
       <g className={css.kite}><path d="M856 60L884 20L912 66L880 106Z" fill={K} /><path d="M884 20L912 66L880 106Z" fill={K2} /><path d="M856 60L912 66M884 20L880 106" stroke={B} strokeWidth={3} /><L d="M880 106q-14 12 -4 24t-6 24" w={3.5} /></g>
@@ -283,24 +288,35 @@ function Reception() {
 }
 
 /* ---------- 6. the edit ---------- */
-const SAID: [string, number, number][] = [["So", 0, 0.7], ["um", 1, 0.9], ["today", 2, 1.1], ["we're", 3, 0.8], ["here", 4, 0.9]];
+/** The whole episode as a strip, the reels under it, and where along the strip each one is cut from. */
+export const STRIP = { w: 300, h: 34 }, CARD = { w: 52, h: 92.4, pitch: 62, y: 42 };
+export const CUTS_AT = [0.1, 0.27, 0.45, 0.61, 0.78];
+const REELS: ReactNode[] = [
+  <><path d="M8 24Q10 8 26 7Q42 8 44 24Q38 19 32 24Q26 19 20 24Q14 19 8 24Z" fill={K} /><L d="M31 54V20" w={2} /><Person x={24} y={63} s={0.4} hair="long" top={C} arms={[[6, -70, 18, -62, 18, -76]]} /></>,
+  <><path d="M6 54H46Q43 66 34 66H18Q9 66 6 54ZM28 52V14q18 14 15 34z" fill={K} /><Cat x={16} y={54} s={0.5} eye={C} /></>,
+  <Cat x={24} y={62} s={1.25} eye={C} />,
+  <><path d="M26 6L36 18L44 32L30 40L18 26Z" fill={C} /><path d="M26 6L30 40M18 26L36 18" stroke={K} strokeWidth={2} /><L d="M30 40Q34 50 22 48" w={2} /><Person x={16} y={64} s={0.3} hair="curls" arms={[[4, -72, 14, -86, 18, -52]]} /></>,
+  <Person x={24} y={68} s={0.56} hair="cap" top={C} arms={[[6, -70, 20, -58, 30, -74]]} />,
+];
 function Edit() {
-  let x = 0;
   return (
     <>
       <R x={132} y={56} w={672} h={344} f={K2} r={10} />
       <Room x={150} y={74} w={636} wall={B} shade="#17a9cf" frame={K} lit={K} />
-      {/* the big screen: delete the word, the clips close up */}
+      {/* the big screen: the whole episode on top, five reels out of it */}
       <R x={398} y={112} w={336} h={176} r={12} /><L d="M566 288V312" w={12} />
-      <text x={420} y={160} fontSize={33} fontWeight={700} fill={C} className={css.said}>So</text>
-      <text x={467} y={160} fontSize={33} fontWeight={700} fill="#8f8e80" className={css.said}>um</text><path d="M463 150H518" stroke={B} strokeWidth={6} data-strike />
-      <text x={525} y={160} fontSize={33} fontWeight={700} fill={C} className={css.said}>today we're</text>
-      <g transform="translate(420 190)">
-        {SAID.map(([w, i, len]) => { const at = x; const cw = len * 64; x += cw + 4; return (
-          <g key={w} data-clip={i}><g transform={`translate(${at} 0)`}><R x={0} y={0} w={cw} h={42} f={i === 1 ? "#4a4943" : B} r={6} /><Wave x={7} y={21} c={K} step={(cw - 8) / Math.round(cw / 6)} n={Math.round(cw / 6) - 1} k={0.8} /></g></g>
-        ); })}
-        <R x={0} y={50} w={186} h={14} f={C} r={4} /><R x={192} y={50} w={96} h={14} f={G} r={4} />
-        <path d="M118 -8V72" stroke={C} strokeWidth={4} className={css.head} />
+      <g transform="translate(416 126)">
+        <R x={0} y={0} w={STRIP.w} h={STRIP.h} f="#17a9cf" r={5} /><path d="M0 24Q30 14 60 22T120 20T180 23T240 19T300 22V29Q300 34 295 34H5Q0 34 0 29Z" fill={K2} />
+        {Array.from({ length: 9 }, (_, i) => <R key={i} x={(i + 1) * 30 - 1} y={0} w={2} h={STRIP.h} />)}
+        {CUTS_AT.map((f) => <rect key={f} x={f * STRIP.w - 9.5} y={1.5} width={19} height={STRIP.h - 3} rx={3} fill={B} stroke={C} strokeWidth={3} />)}
+        <path d={`M${STRIP.w} -7V${STRIP.h + 5}`} stroke={C} strokeWidth={4} strokeLinecap="round" data-scan />
+        {REELS.map((art, i) => (
+          <g key={i} data-cut transform={`translate(${i * CARD.pitch} ${CARD.y})`}>
+            <R x={0} y={0} w={CARD.w} h={CARD.h} f={i % 2 ? "#17a9cf" : B} r={6} />{art}<path d="M0 62H52V86.4Q52 92.4 46 92.4H6Q0 92.4 0 86.4Z" fill={K2} />
+            <R x={8} y={69} w={36} h={6} f={C} r={3} /><R x={13} y={79} w={26} h={6} f={C} r={3} />
+          </g>
+        ))}
+        <g fill={C} fontSize={16} fontWeight={600} textAnchor="middle" className={css.said}>{["Mon", "Tue", "Wed", "Thu", "Fri"].map((d, i) => <text key={d} x={i * CARD.pitch + 26} y={153}>{d}</text>)}</g>
       </g>
       {/* desk and the person still here */}
       <R x={338} y={310} w={432} h={13} /><R x={352} y={322} w={10} h={70} /><R x={736} y={322} w={10} h={70} />

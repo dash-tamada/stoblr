@@ -4,9 +4,10 @@ import { Screen } from "@/components/screens";
 import type { Product } from "@/content/site";
 import { WAVE } from "@/components/day/kit";
 import { Reels } from "./footage";
+import { LongCut } from "./LongCut";
 import { Opening } from "./Opening";
-import { AT, CLIPS } from "./plan";
-import { Footage, Lanes, Shot, Still } from "./shots";
+import { AT, CLIPS, END } from "./plan";
+import { Footage, Shot, Still } from "./shots";
 import { Timeline } from "./Timeline";
 import css from "./hypercut.module.css";
 
@@ -38,14 +39,17 @@ export function HyperCutPage({ product: p }: { product: Product }) {
         </div>
       </Opening>
 
-      <Timeline label={`What ${p.name} does`}>
+      <LongCut mood="cut" />
+
+      {/* and the rest of what it does */}
+      <Timeline label={`What else ${p.name} does`}>
         <div className={css.handle} data-spot><Face mood={p.mood} /></div>
 
         {/* wide screens: one long strip, pinned, running under a fixed playhead */}
         <div className={css.wide} data-wide>
           <i className={css.unit} data-unit />
           <div className={css.world} data-strip aria-hidden="true">
-            <div className={css.ruler}>{Array.from({ length: 28 }, (_, i) => <span key={i} style={x({ x: 1200 + i * 600 })}>{clock(i * 5)}</span>)}</div>
+            <div className={css.ruler}>{Array.from({ length: Math.ceil(END / 600) }, (_, i) => <span key={i} style={x({ x: 1200 + i * 600 })}>{clock(i * 5)}</span>)}</div>
             {CLIPS.map((c, i) => (
               <div key={i} data-name={i} className={css.name} style={x({ x: AT[i].name, font: c.font, em: c.em })}>
                 <div className={`${css.half} ${css.halfA}`}><span data-a>{p.groups[i].title}</span></div>
@@ -54,7 +58,6 @@ export function HyperCutPage({ product: p }: { product: Product }) {
             ))}
             {CLIPS.map((c, i) => (
               <div key={i} data-clip={i} data-paper={i === 1 ? "" : undefined} className={css.clip} style={x({ x: AT[i].clip, w: c.w })}>
-                {i === 0 && <Lanes />}
                 {i === 2 ? <Footage grade="flat" /> : c.shots.map(([name, at, w]) => <Shot key={name} name={name} x={at} w={w} />)}
               </div>
             ))}
@@ -81,7 +84,7 @@ export function HyperCutPage({ product: p }: { product: Product }) {
         <div className={css.tall}>
           {p.groups.map((g, i) => (
             <div key={g.title} className={css.group}>
-              <h2 data-long={g.title.length > 9 ? "" : undefined}>{g.title}</h2>
+              <h2>{g.title}</h2>
               <ul className={css.reel} data-paper={i === 1 ? "" : undefined} data-footage={i === 2 ? "" : undefined}>
                 {g.items.map((item, k) => <li key={item}><Still name={CLIPS[i].shots[k][0]} /><p>{item}</p></li>)}
               </ul>

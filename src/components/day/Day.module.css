@@ -92,8 +92,8 @@
 }
 /* ---------- small loops, only while the section is on screen ---------- */
 .said { font-family: var(--archivo), Arial, sans-serif; font-stretch: 84%; }
-.steam, .sway, .run, .bob, .kite, .ripple, .doze, .buzz, .head, .ring, .day :global(.tail) { animation-play-state: paused; }
-.live :is(.steam, .sway, .run, .bob, .kite, .ripple, .doze, .buzz, .head, .ring), .live :global(.tail) { animation-play-state: running; }
+.steam, .sway, .run, .bob, .kite, .ripple, .doze, .buzz, .ring, .day :global(.tail) { animation-play-state: paused; }
+.live :is(.steam, .sway, .run, .bob, .kite, .ripple, .doze, .buzz, .ring), .live :global(.tail) { animation-play-state: running; }
 .steam { animation: steam 3.2s ease-in-out infinite alternate; }
 .sway { animation: sway 2.6s ease-in-out infinite alternate; }
 .run { animation: run 0.42s ease-in-out infinite alternate; }
@@ -102,7 +102,6 @@
 .ripple { stroke-dasharray: 160 18; animation: ripple 5s linear infinite; }
 .doze { animation: doze 4.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
 .buzz { animation: buzz 2.4s linear infinite; }
-.head { animation: head 3.6s linear infinite; }
 .day :global(.tail) { transform-box: fill-box; transform-origin: 100% 100%; animation: tail 2.2s ease-in-out infinite alternate; }
 @keyframes steam { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
 @keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
@@ -112,6 +111,5 @@
 @keyframes ripple { to { stroke-dashoffset: -178; } }
 @keyframes doze { 0%, 70%, 100% { transform: none; } 78%, 90% { transform: scaleY(0.25); } }
 @keyframes buzz { 0%, 74%, 100% { transform: none; } 78%, 86%, 94% { transform: translate(-2px, 1px); } 82%, 90% { transform: translate(2px, -1px); } }
-@keyframes head { from { transform: translateX(-116px); } to { transform: translateX(112px); } }
 @keyframes tail { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
 @media (prefers-reduced-motion: reduce) { .day * { animation: none !important; } }

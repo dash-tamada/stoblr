@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EYES_AT_REST, eyesPath, FACE, PIECES } from "@/brand/geometry";
 import css from "./Day.module.css";
 import { B, C, G, K, V } from "./kit";
-import { Far, Mid, Near, Scene, Van } from "./scenes";
+import { CARD, CUTS_AT, Far, Mid, Near, Scene, STRIP, Van } from "./scenes";
 
 type Moment = { at: string; tag: string; hue: string; sky: string; say: string; how: string; /** how far the eyes are open, 0 to 1 */ open: number; /** left edge, width, top edge */ crop: [number, number, number] };
 
@@ -14,15 +14,15 @@ const REST = EYES_AT_REST;
 const MOMENTS: Moment[] = [
   { at: "7:00 am", tag: "DASH", hue: V, sky: C, say: "The light kit goes out.", how: "Its purchase order was raised and approved in DASH, so the van is loaded before the office opens.", open: 0.3, crop: [270, 616, 70] },
   { at: "9:30 am", tag: "DASH", hue: V, sky: C, say: "Everyone clocks in at the door.", how: "DASH checks that you're inside the office's circle, then starts your day. Running late counts from here too.", open: 0.82, crop: [40, 640, -34] },
-  { at: "11:15 am", tag: "HyperCut", hue: B, sky: B, say: "Two cameras, one take.", how: "HyperCut lines the angles up by their sound, so the edit starts in sync.", open: 1, crop: [30, 770, 128] },
+  { at: "11:15 am", tag: "HyperCut", hue: B, sky: B, say: "Forty-five minutes at the lake.", how: "It's one long episode. By tonight, HyperCut will have found the best parts and cut them into reels.", open: 1, crop: [30, 770, 128] },
   { at: "1:10 pm", tag: "TM360", hue: G, sky: G, say: "Nobody's at the desk.", how: "It's lunch. TM360 counts the time as idle and shows it in the hour it happened.", open: 0.62, crop: [90, 590, 58] },
   { at: "4:30 pm", tag: "DASH", hue: V, sky: V, say: "A visitor walks in.", how: "They pick who they're here to see and take a photo at the tablet. DASH tells the host on WhatsApp.", open: REST, crop: [240, 600, 40] },
-  { at: "6:20 pm", tag: "HyperCut", hue: B, sky: K, say: "The \u201cum\u201d comes out.", how: "The editor deletes the word from the transcript, and HyperCut closes the video up around it.", open: 0.42, crop: [186, 616, 50] },
+  { at: "6:20 pm", tag: "HyperCut", hue: B, sky: K, say: "Five reels by dinner.", how: "HyperCut went through the whole episode, picked the moments and gave each one a title. Next, they go on the calendar.", open: 0.42, crop: [186, 616, 50] },
   { at: "8:00 pm", tag: "TM360", hue: G, sky: K, say: "Lights out. The hours add up.", how: "TM360 totals the day by app, site and hour. A computer that lost its connection sends its part later.", open: 0, crop: [178, 536, -36] },
 ];
 const LAST = MOMENTS.length;
 const NIGHT = 6;
-/** Phones get a shorter day: these two moments are left out. The five that stay cover all three products. */
+/** Phones get a shorter day: these two moments are left out. */
 const NOT_ON_PHONES = [0, 5];
 
 /* where the mascot hangs in the sky at each step: x as a share of the width, y of its centre in units from the top */
@@ -95,9 +95,7 @@ export function Day() {
       const suns = all("[data-sun]").map((s) => ({ s, eyes: s.querySelector<SVGElement>("[data-eyes]")!, drawn: "", jaw: s.querySelector<SVGElement>("[data-jaw]")!, cheek: s.querySelector<SVGElement>("[data-cheek]")! }));
       const far = all("[data-far]"), mid = all("[data-mid]"), near = one("[data-near]");
       const wheels = all<SVGGElement>("[data-van] [data-wheel]");
-      const waveA = one<SVGGElement>('[data-wave="a"]'), waveB = one<SVGGElement>('[data-wave="b"]');
-      const strike = one<SVGPathElement>("[data-strike]"), clips = all<SVGGElement>("[data-clip]");
-      const strikeLen = strike.getTotalLength();
+      const frame = one<SVGGElement>("[data-frame]"), scan = one<SVGPathElement>("[data-scan]"), cuts = all<SVGGElement>("[data-cut]");
       const offs = all<SVGGElement>('[data-win="off"]').map((w, i) => ({ w, at: ((i * 37) % 53) / 53 }));
 
       let W = 0, u = 1;
@@ -151,13 +149,15 @@ export function Day() {
         move(van, mix(VAN.from, VAN.to, drive) * u);
         const turn = `rotate(${(drive * 5600).toFixed(1)}deg)`;
         for (const o of wheels) o.style.transform = turn;
-        const sync = 1 - ease(clamp((t - 2.62) / 0.42));
-        waveA.style.transform = `translateX(${(-26 * sync).toFixed(1)}px)`; waveB.style.transform = `translateX(${(34 * sync).toFixed(1)}px)`;
-        const struck = clamp((t - 5.62) / 0.14), close = ease(clamp((t - 5.77) / 0.2));
-        strike.style.strokeDashoffset = `${(strikeLen * (1 - struck)).toFixed(1)}`;
-        clips.forEach((c, i) => {
-          if (i === 1) { c.style.opacity = `${1 - close}`; c.style.transform = `translateY(${(close * 16).toFixed(1)}px)`; }
-          if (i > 1) c.style.transform = `translateX(${(-61.6 * close).toFixed(1)}px)`;
+        // the reel's frame finds her on the monitor
+        frame.style.transform = `translateX(${(-70 * (1 - ease(clamp((t - 2.62) / 0.42)))).toFixed(1)}px)`;
+        // in the evening the episode is read once, and each reel leaves the strip as the line passes it
+        const read = clamp((t - 5.6) / 0.42);
+        scan.style.transform = `translateX(${((read - 1) * STRIP.w).toFixed(1)}px)`;
+        cuts.forEach((c, i) => {
+          const out = clamp((read - CUTS_AT[i]) / 0.2), e = ease(out), k = mix(STRIP.h / CARD.h, 1, e);
+          show(c, out > 0);
+          c.setAttribute("transform", `translate(${mix(CUTS_AT[i] * STRIP.w - (CARD.w * STRIP.h) / CARD.h / 2, i * CARD.pitch, e).toFixed(2)} ${mix(0, CARD.y, e).toFixed(2)}) scale(${k.toFixed(4)})`);
         });
         for (const o of offs) { const v = t < 6.5 + o.at * 0.62 ? "1" : "0"; if (o.w.style.opacity !== v) o.w.style.opacity = v; }
       };
@@ -167,7 +167,6 @@ export function Day() {
         u = ruler.getBoundingClientRect().width / 1000;
         render();
       };
-      strike.style.strokeDasharray = `${strikeLen}`;
       measure();
       const size = new ResizeObserver(measure);
       size.observe(stage);

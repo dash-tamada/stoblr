@@ -42,7 +42,6 @@
 .tall { padding: 0 var(--gutter) clamp(40px, 8cqw, 90px); }
 .group { max-width: 760px; margin-inline: auto; padding-top: clamp(30px, 7cqw, 70px); text-align: center; }
 .group h2 { font-size: clamp(88px, 27cqw, 230px); line-height: 0.8; letter-spacing: -0.018em; }
-.group h2[data-long] { font-size: clamp(74px, 23.5cqw, 200px); }
 .reel { margin-top: clamp(22px, 5cqw, 44px); border-radius: clamp(30px, 8cqw, 60px); overflow: hidden; background: var(--ink); color: var(--cream); }
 .reel[data-paper] { background: var(--cream); color: var(--ink); }
 .reel li { padding: clamp(18px, 5cqw, 40px); }
@@ -105,7 +104,7 @@
 }
 .caps li[data-on] { opacity: 1; transform: translate(-50%, -50%); }
 
-/* phones: one good picture for each part, three for cutting by text, and the rest as lines */
+/* phones: a few good pictures, and the rest as lines */
 @media (max-width: 700px) {
   .open { --n: min(20cqw, 118px); }
   .stage { padding-top: 84px; }
@@ -122,7 +121,6 @@
 .tall { padding-bottom: 8px; }
 .group { padding-top: 38px; }
 .group h2 { font-size: min(18.6cqw, 112px); }
-.group h2[data-long] { font-size: min(17cqw, 104px); }
 .reel, .reel[data-footage] { margin-top: 18px; padding-bottom: 22px; border-radius: 30px; }
 .reel li { padding: 0 16px; }
 .reel p { margin-top: 9px; font-size: clamp(17px, 4.6cqw, 27px); }
@@ -131,10 +129,9 @@
 .still + p { margin-top: 12px; }
 .reel:not([data-footage]) .still { margin-top: 20px; }
 .reel li + li .still { margin-top: 26px; }
-.still[data-phone="tracks"] { width: min(56cqw, 360px); }
-.still[data-phone="delete"], .still[data-phone="fillers"] { width: min(68cqw, 440px); }
+.still[data-phone="sources"] { width: min(62cqw, 400px); }
+.still[data-phone="delete"] { width: min(68cqw, 440px); }
 .still[data-phone="tongues"] { width: min(46cqw, 300px); }
-.still[data-phone="reframe"] { width: min(58cqw, 380px); }
 .reel[data-footage] p { margin: 9px auto 0; padding: 0 16px; }
 .reel[data-footage] .still + p { margin-top: 14px; }
 @media (prefers-reduced-motion: reduce) { .page * { animation: none !important; transition: none !important; } }

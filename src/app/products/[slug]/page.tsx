@@ -10,7 +10,7 @@ import { PRODUCTS, bySlug } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** Three products, three pages: each is laid out like the thing it sells. */
+/** One page per product, each laid out like the thing it sells. */
 const PAGES = { dash: DashPage, hypercut: HyperCutPage, tm360: Tm360Page };
 
 export const dynamicParams = false;

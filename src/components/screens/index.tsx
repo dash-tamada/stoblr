@@ -7,7 +7,7 @@ import win from "./window.module.css";
 
 const SCREENS: Record<Slug, { el: ReactNode; hint: string }> = {
   dash: { el: <DashScreen />, hint: "Sample requests. Approve one and watch the record." },
-  hypercut: { el: <HyperCutScreen />, hint: "Sample clip. Click a word to cut it, click again to put it back." },
+  hypercut: { el: <HyperCutScreen />, hint: "Sample episode. Pick a moment, then schedule the week." },
   tm360: { el: <Tm360Screen />, hint: "Sample day. Pick an hour." },
 };
 

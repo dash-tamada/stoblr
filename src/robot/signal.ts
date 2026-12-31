@@ -1,7 +1,7 @@
 /**
  * How the rest of the page talks to the 3D robot without knowing anything about it.
- *   snip  its jaw jumps along the cut   (HyperCut: a word was removed)
- *   nod   a quick yes                   (DASH: a request was approved)
+ *   snip  its jaw jumps along the cut   (HyperCut: a moment was cut out)
+ *   nod   a quick yes                   (DASH: a request was approved; HyperCut: the week is scheduled)
  *   shake a slow no                     (refusals, "stubborn")
  *   look  eyes go wide for a moment     (TM360: an hour was picked)
  */

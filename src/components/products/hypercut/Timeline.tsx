@@ -73,9 +73,9 @@ export function Timeline({ children, label }: { children: ReactNode; label: stri
         // one caption at a time
         let now: HTMLElement | undefined, id = -1;
         clips.forEach((c, i) => {
-          if (p < c.x + 10 || (i < 3 && p > c.x + c.w - 20)) return;
+          if (p < c.x + 10 || (i < clips.length - 1 && p > c.x + c.w - 20)) return;
           let k = 0;
-          while (k < 3 && p - c.x > c.acts[k + 1].x - 20) k++;
+          while (k < c.acts.length - 1 && p - c.x > c.acts[k + 1].x - 20) k++;
           now = c.caps[k]; id = i * 4 + k;
         });
         if (id !== on) { on = id; said?.removeAttribute("data-on"); now?.setAttribute("data-on", ""); said = now; }

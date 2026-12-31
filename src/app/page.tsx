@@ -8,7 +8,7 @@ import { Screen } from "@/components/screens";
 import { PRODUCTS, SITE } from "@/content/site";
 
 const STUBBORN = [
-  { say: "Your footage stays with you.", because: "HyperCut edits on your own computer. It turns speech into captions there too." },
+  { say: "You get the final cut.", because: "HyperCut picks the moments and tells you why. Move the edges, change the title, or throw one out." },
   { say: "We tell you what's recorded.", because: "TM360 counts key presses but never what was typed. Screenshots can be blurred." },
   { say: "There's always a record.", because: "DASH logs who changed what, and when, in every part of the app." },
   { say: "Bad internet isn't an excuse.", because: "TM360 keeps saving when the connection drops, and sends it all when it's back." },
@@ -22,7 +22,7 @@ export default function Home() {
         <div className="hero-text">
           <h1>We build the software companies run their day on.</h1>
           <p>{SITE.description}</p>
-          <a className="btn" href="#dash">See the products</a>
+          <a className="btn" href="#dash">See what we make</a>
         </div>
         <div className="hero-spot" data-spot><Face /></div>
         <Wordmark label="Stoblr" className="hero-word" />
@@ -36,7 +36,7 @@ export default function Home() {
             <div className="mess-spot" data-spot><Face /></div>
             <div className="mess-two">
               <p className="mess-big">Stoblr finds the part of the day that keeps going wrong, and builds the product that fixes it.</p>
-              <p>We're a software company. We do the design, the code, and the updates after. All three of our products started as something we needed ourselves, and they're in use at Tamada Media, a media company with an office to run, videos to cut and hours to account for.</p>
+              <p>We're a software company. We do the design, the code, and the updates after. The products on this page started as something we needed ourselves, and they're in use at Tamada Media, a media company with an office to run, videos to cut and hours to account for. We make more than we can show here.</p>
             </div>
           </div>
         </section>

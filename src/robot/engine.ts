@@ -47,6 +47,8 @@ const SCENES: Record<string, (p: number, t: number) => Partial<Pose>> = {
   },
   dash: () => ({ body: INK, bg: VIOLET, fg: INK, show: "tiles", yaw: 0.24, pitch: 0.1, orbit: 1, follow: 0.7 }),
   hypercut: () => ({ body: INK, bg: CYAN, fg: INK, show: "wave", yaw: -0.3, pitch: 0.06, split: 1, follow: 0.7 }),
+  // the same editor on a dark stage: a long film runs under it
+  reels: () => ({ body: CREAM, bg: INK, fg: CYAN, show: "wave", yaw: -0.2, pitch: 0.08, split: 1, follow: 0.6 }),
   tm360: () => ({ body: INK, bg: GOLD, fg: INK, show: "scan", yaw: 0.18, pitch: 0.12, dial: 1, follow: 0.5 }),
   // riding the lift: it turns to whatever lights up in the rooms on either side
   lift: () => ({ body: INK, bg: VIOLET, fg: INK, show: "tiles", yaw: attention.x * 0.62, pitch: attention.y * 0.16, follow: 0.35 }),

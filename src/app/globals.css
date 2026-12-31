@@ -219,6 +219,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pinned .scene-text p { max-width: 44em; margin: 0.8em auto 1.1em; font-size: min(1em, 2.3vh); }
 .pinned .scene-spot { grid-area: spot; width: calc(var(--robot) * 326 / 248); aspect-ratio: 326 / 248; margin: max(5vh, (100vh - 780px) * 0.3) 0 -3px; transform-origin: 50% 100%; }
 .pinned .scene-screen { grid-area: screen; width: min(clamp(640px, calc((80vh - 364px) * 2.97), 1180px), 100%); }
+.pinned .on-hypercut .scene-screen { width: min(clamp(870px, calc((80vh - 300px) * 2.67), 1180px), 100%); }
 /* ---------- stubborn ---------- */
 .stubborn { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 5vw; padding: clamp(90px, 12vw, 220px) var(--gutter); background: var(--ink); color: var(--cream); }
 .stubborn h2 { font-size: clamp(30px, 2.7vw, 50px); max-width: 9em; }
