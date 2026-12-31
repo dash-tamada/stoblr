@@ -1,0 +1,63 @@
+.totals { display: flex; flex-wrap: wrap; gap: 0 28px; padding: 0 6px 14px; }
+.totals p { white-space: nowrap; }
+.totals b { font-size: clamp(33px, 6.8cqw, 46px); font-weight: 880; font-stretch: 66%; line-height: 1; word-spacing: 0.03em; }
+.totals p + p b { color: #8f8d7d; }
+.totals span { color: var(--dim); }
+
+/* bars and strips share one clock: the same nine columns, edge to edge */
+.chart { --name: 0px; --sum: 0px; --gap: 0px; position: relative; display: grid; grid-template-columns: var(--name) minmax(0, 1fr) var(--sum); column-gap: var(--gap); row-gap: 5px; padding: 10px; border-radius: 22px; background: var(--panel); }
+.band { position: absolute; inset: 4px calc(10px + var(--sum) + var(--gap)) 5px calc(10px + var(--name) + var(--gap)); pointer-events: none; }
+.band i { display: block; width: calc(100% / 9); height: 100%; border-radius: 13px; background: #34322a; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.bars { position: relative; grid-column: 2; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.bars button { display: grid; gap: 4px; padding: 0 clamp(2px, 0.5cqw, 4px); border: 0; border-radius: 10px; background: none; }
+.bar { display: flex; align-items: end; height: clamp(104px, 16.5cqw, 124px); border-radius: 8px; background: #3b3930; overflow: hidden; }
+.bar i { flex: 1; border-radius: 7px 7px 0 0; background: #94781f; transition: background 0.16s; }
+.bars button:hover .bar i, .bars [data-on="true"] .bar i { background: var(--c); }
+.bars small { color: var(--dim); font-size: 14px; white-space: nowrap; }
+.bars small em { display: none; font-style: normal; }
+.bars [data-on="true"] small { color: #f3f2dd; font-weight: 720; }
+
+.name, .sum { display: none; font-size: 14px; line-height: 1; color: var(--dim); white-space: nowrap; }
+.sum { text-align: right; }
+.row { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+.row .strip { grid-column: 2; }
+.row .name { grid-column: 1; }
+.row .sum { grid-column: 3; }
+.strip { width: 100%; height: 13px; }
+.strip rect { fill: #94781f; transition: fill 0.16s; }
+.strip rect[data-on="true"] { fill: var(--c); }
+
+.hour { padding: 14px 6px 2px; }
+.when { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+.when b { font-size: 19px; font-weight: 800; font-stretch: 80%; }
+.when span { color: var(--dim); }
+.hour ul { min-height: 78px; margin-top: 6px; }
+.hour li { display: grid; grid-template-columns: 6.2em minmax(0, 1fr) 3.7em; align-items: center; gap: 12px; min-height: 26px; }
+.hour li i { height: 10px; border-radius: 4px; background: #2b2a24; overflow: hidden; }
+.hour li u { display: block; height: 100%; border-radius: 4px; background: var(--c); transform-origin: 0 50%; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.hour li b { text-align: right; font-weight: 640; }
+.keys { margin-top: 8px; color: var(--dim); font-size: 14px; }
+.keys b { color: #f3f2dd; font-weight: 700; }
+
+@container screen (min-width: 520px) {
+  .chart { --name: 84px; --sum: 82px; --gap: 12px; padding: 12px; }
+  .name, .sum { display: block; }
+  .bars small em { display: inline; }
+}
+/* on a phone each strip gets its name on top, so it can run the full width */
+@container screen (max-width: 519.980px) {
+  .chart { row-gap: 7px; }
+  .bars { margin-bottom: 4px; }
+  .row .name { display: block; grid-column: 1 / -1; grid-row: 1; padding-inline: 3px; }
+  .row .sum { display: block; grid-column: 1 / -1; grid-row: 1; padding-inline: 3px; }
+  .row .strip { grid-column: 1 / -1; grid-row: 2; margin-top: 3px; }
+  .bars small { font-size: 13px; }
+}
+/* phones: both totals on one line */
+@media (max-width: 700px) {
+  .totals { gap: 0 16px; padding-bottom: 12px; }
+  .totals b { font-size: clamp(25px, 7cqw, 40px); }
+  .chart { padding: 8px; border-radius: 20px; }
+  .hour { padding-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .band i, .bar i, .strip rect, .hour li u { transition: none; } }

@@ -1,0 +1,117 @@
+/* One unit is 1/900 of the screen's height, held back on narrow screens. Everything in the scene is sized in it. */
+.day { --u: min(0.1111svh, 0.0735vw); position: relative; background: linear-gradient(#f3f2dd 50%, #0b0b0b 50%); color: #0b0b0b; }
+.wide { display: none; }
+.wide h2, .wide h3, .tall h2, .tall h3, .time { margin: 0; font-weight: 880; font-stretch: 66%; line-height: 0.96; letter-spacing: -0.004em; word-spacing: 0.07em; }
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .wide { display: block; height: 540svh; }
+  .tall { display: none; }
+}
+
+/* ---------- pinned stage ---------- */
+.stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; contain: paint; }
+.ruler { position: absolute; width: calc(var(--u) * 1000); height: 0; visibility: hidden; }
+.sky { position: absolute; inset: 0 calc(var(--u) * -22) 0 0; overflow: hidden; }
+.sky:not([data-sky="0"]) { transform: translateX(102%); }
+.hold { position: absolute; inset: 0; }
+.half { bottom: auto; height: calc(100% - var(--u) * 470); }
+.half .hold { height: 100svh; }
+.cut { position: absolute; inset: 0 auto 0 0; width: calc(var(--u) * 18); background: #0b0b0b; }
+
+.words { position: absolute; left: clamp(18px, 3.2vw, 56px); top: max(calc(var(--u) * 108), 88px); width: min(calc(var(--u) * 640), 50vw); }
+.tag { display: inline-block; margin: 0 0 calc(var(--u) * 16); padding: 0.28em 0.75em 0.32em; border-radius: 0.6em; font-size: max(15px, calc(var(--u) * 18)); font-weight: 720; line-height: 1.2; }
+.time { font-size: calc(var(--u) * 116); line-height: 0.84 !important; font-variant-numeric: tabular-nums; }
+.words h3 { margin-top: calc(var(--u) * 16) !important; font-size: calc(var(--u) * 47); }
+.how { max-width: 29em; margin: calc(var(--u) * 14) 0 0; font-size: max(16px, calc(var(--u) * 19.5)); line-height: 1.45; }
+.wide .title { position: absolute; left: clamp(18px, 3.2vw, 56px); top: calc(var(--u) * 104); font-size: min(calc(var(--u) * 236), 15.6vw); line-height: 0.84; max-width: 4.6em; }
+
+/* the mascot, hung by his middle */
+.sun { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.mascot { position: absolute; left: calc(var(--u) * -176); top: calc(var(--u) * -134); width: calc(var(--u) * 352); aspect-ratio: 326 / 248; }
+.mascot > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cheek { transform-box: fill-box; transform-origin: 100% 50%; }
+
+/* depth */
+.far, .mid { position: absolute; left: 0; bottom: calc(var(--u) * 70); will-change: transform; }
+.strip { display: block; width: auto; max-width: none; overflow: visible; }
+.ground { position: absolute; inset: auto 0 0; height: calc(var(--u) * 70.5); background: #0b0b0b; }
+.world { position: absolute; left: 0; bottom: 0; width: 0; height: calc(var(--u) * 470); will-change: transform; }
+.scene { position: absolute; bottom: 0; left: calc(var(--u) * (940 * var(--n) - 470)); width: calc(var(--u) * 940); height: calc(var(--u) * 470); max-width: none; overflow: visible; }
+.near { position: absolute; left: 0; bottom: 0; pointer-events: none; will-change: transform; }
+.van { position: absolute; left: 0; bottom: calc(var(--u) * 70); width: calc(var(--u) * 216); height: calc(var(--u) * 118); will-change: transform; }
+.van svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.van [data-wheel], .crop [data-wheel] { transform-box: fill-box; transform-origin: 50% 50%; }
+/* kerb line: the only thing that tells street from sky once both are ink */
+.kerb { position: absolute; left: calc(var(--u) * 5110); bottom: calc(var(--u) * 67); width: calc(var(--u) * 3600); height: calc(var(--u) * 3); background: #f3f2dd; }
+.world::after { content: ""; position: absolute; left: calc(var(--u) * -1200); bottom: calc(var(--u) * 28); width: calc(var(--u) * 9900); height: calc(var(--u) * 5); background: repeating-linear-gradient(90deg, #f3f2dd 0 calc(var(--u) * 54), transparent 0 calc(var(--u) * 124)); }
+
+/* ---------- stacked ---------- */
+.tall { --u: clamp(0.46px, 0.142vw, 0.9px); --side: var(--gutter, 18px); }
+.tall ol { margin: 0; padding: 0; list-style: none; background: #0b0b0b; }
+.opening { background: #f3f2dd; padding-top: 84px; border-bottom: 14px solid #0b0b0b; }
+.tall .title { padding: 0 var(--side); font-size: clamp(76px, 25vw, 200px); line-height: 0.84; }
+.tall li { position: relative; margin-top: -1px; padding-top: 48px; border-bottom: 15px solid #0b0b0b; overflow: hidden; }
+.tall li:last-child { border: 0; padding-bottom: 34px; }
+.tall .words { position: relative; left: auto; top: auto; width: auto; padding: 0 var(--side); }
+.tall .tag { margin-bottom: 14px; font-size: 16px; }
+.tall .time { font-size: clamp(60px, 18vw, 120px); }
+.tall h3 { max-width: 11em; margin-top: 12px !important; font-size: clamp(31px, 8.6vw, 60px); }
+.tall .how { max-width: 32em; margin-top: 12px; font-size: 17px; line-height: 1.5; }
+/* the mascot crosses from left to right as the day goes on */
+.tall .sun { position: relative; left: calc(var(--side) + var(--u) * 176 + var(--x) * (100% - var(--side) * 2 - var(--u) * 352)); top: calc(var(--u) * 134); margin: 28px 0 calc(var(--u) * 268 + 20px); }
+.crop { display: block; width: 100%; height: auto; margin-top: 14px; }
+
+/* big screens with motion turned off: words and mascot side by side, the whole scene underneath */
+@media (min-width: 1000px) {
+  .tall { --u: min(0.1svh, 0.07vw); }
+  .tall li { display: grid; grid-template-columns: 1fr 1fr; align-items: start; padding-top: 88px; }
+  .opening { overflow: hidden; }
+  .tall li .sun { margin-top: 0; }
+  .tall .title { font-size: clamp(120px, 17vw, 240px); }
+  .crop { grid-column: 1 / -1; height: 44svh; min-height: 300px; margin-top: 28px; overflow: visible; }
+}
+/* phones and tablets: five moments, each a short band of the street, with the mascot beside the hour */
+@media (max-width: 999.980px) {
+  .tall { --u: clamp(0.25px, 0.073vw, 0.42px); }
+  .tall .skip { display: none; }
+  .opening { padding-top: 60px; border-bottom-width: 10px; }
+  .tall .title { font-size: clamp(64px, 18.4vw, 112px); }
+  .tall li { padding-top: 30px; border-bottom-width: 11px; }
+  .tall li:last-child { padding-bottom: 26px; }
+  .tall .tag { margin-bottom: 10px; }
+  .tall .time { font-size: clamp(50px, 14.6vw, 90px); }
+  .tall h3 { margin-top: 10px !important; font-size: clamp(27px, 7.6vw, 46px); }
+  .tall .how { margin-top: 9px; font-size: 16px; line-height: 1.45; }
+  .tall .sun { position: absolute; left: calc(100% - var(--side) - var(--u) * 176 - (1 - var(--x)) * 11vw); top: calc(30px + var(--u) * 134); margin: 0; }
+  /* more of the street, drawn smaller: it runs off both sides but never up into the words */
+  .crop { height: clamp(150px, 42vw, 240px); margin-top: 14px; overflow: visible; clip-path: inset(0 -100vw); }
+  .opening .crop { height: clamp(120px, 34vw, 200px); }
+  .tall li:nth-child(3) .crop { height: clamp(136px, 38vw, 220px); } /* the lake: monitor on the left, actor on the right */
+  .tall li:nth-child(4) .crop { height: clamp(144px, 40vw, 230px); transform: translateX(-14.5vw); } /* lunch: the empty desk and the table outside */
+  .crop .said { display: none; }
+}
+/* ---------- small loops, only while the section is on screen ---------- */
+.said { font-family: var(--archivo), Arial, sans-serif; font-stretch: 84%; }
+.steam, .sway, .run, .bob, .kite, .ripple, .doze, .buzz, .head, .ring, .day :global(.tail) { animation-play-state: paused; }
+.live :is(.steam, .sway, .run, .bob, .kite, .ripple, .doze, .buzz, .head, .ring), .live :global(.tail) { animation-play-state: running; }
+.steam { animation: steam 3.2s ease-in-out infinite alternate; }
+.sway { animation: sway 2.6s ease-in-out infinite alternate; }
+.run { animation: run 0.42s ease-in-out infinite alternate; }
+.bob { animation: bob 3.4s ease-in-out infinite alternate; }
+.kite { transform-box: fill-box; transform-origin: 50% 100%; animation: kite 3.8s ease-in-out infinite alternate; }
+.ripple { stroke-dasharray: 160 18; animation: ripple 5s linear infinite; }
+.doze { animation: doze 4.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+.buzz { animation: buzz 2.4s linear infinite; }
+.head { animation: head 3.6s linear infinite; }
+.day :global(.tail) { transform-box: fill-box; transform-origin: 100% 100%; animation: tail 2.2s ease-in-out infinite alternate; }
+@keyframes steam { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+@keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+@keyframes run { from { transform: translateY(0) rotate(6deg); } to { transform: translateY(-5px) rotate(8deg); } }
+@keyframes bob { from { transform: translateY(-2px) rotate(-0.4deg); } to { transform: translateY(4px) rotate(0.4deg); } }
+@keyframes kite { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes ripple { to { stroke-dashoffset: -178; } }
+@keyframes doze { 0%, 70%, 100% { transform: none; } 78%, 90% { transform: scaleY(0.25); } }
+@keyframes buzz { 0%, 74%, 100% { transform: none; } 78%, 86%, 94% { transform: translate(-2px, 1px); } 82%, 90% { transform: translate(2px, -1px); } }
+@keyframes head { from { transform: translateX(-116px); } to { transform: translateX(112px); } }
+@keyframes tail { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+@media (prefers-reduced-motion: reduce) { .day * { animation: none !important; } }

@@ -1,0 +1,86 @@
+.app { display: grid; gap: 10px; }
+
+.rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.rail button {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 44px; padding: 6px 8px 6px 14px; border: 0; border-radius: 14px;
+  background: var(--panel); color: #dbdac6; text-align: left; line-height: 1.15;
+}
+.rail button:hover { background: #2b2a25; }
+.rail button[aria-pressed="true"] { background: #f3f2dd; color: #0b0b0b; font-weight: 720; }
+.rail small {
+  flex: none; display: grid; place-items: center; min-width: 26px; height: 26px; padding-inline: 6px;
+  border-radius: 9px; background: var(--c); color: #0b0b0b; font-size: 14px; font-weight: 760;
+}
+.rail small[data-clear="true"] { background: none; color: var(--c); }
+.rail [aria-pressed="true"] small[data-clear="true"] { color: #0b0b0b; }
+
+.list { display: grid; align-content: start; gap: 4px; }
+.list button { display: grid; gap: 1px; min-height: 58px; padding: 9px 14px 10px; border: 0; border-radius: 16px; background: none; text-align: left; }
+.list button:hover { background: var(--panel); }
+.list button[aria-pressed="true"] { background: var(--panel-2); }
+.list b { font-weight: 660; line-height: 1.22; text-wrap: balance; }
+.upnext { padding: 12px 14px 0; color: var(--dim); font-size: 14px; }
+.list .other { min-height: 48px; padding-block: 6px; }
+.list .other b { font-weight: 520; color: #dbdac6; }
+.list small { color: var(--dim); font-size: 14px; }
+.list [data-done="true"] b { color: #a3a292; }
+.list [data-done="true"] small { color: #b796ff; font-weight: 640; }
+
+.detail { display: flex; flex-direction: column; padding: 18px; border-radius: 24px; background: var(--panel-2); animation: turn 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes turn { from { transform: translateY(10px); } }
+.title { font-size: 31px; font-weight: 880; font-stretch: 66%; line-height: 0.98; word-spacing: 0.06em; text-wrap: balance; }
+.facts { display: grid; gap: 5px; margin-top: 14px; }
+.facts div { display: grid; grid-template-columns: 6.9em minmax(0, 1fr); gap: 10px; }
+.facts dt { color: var(--dim); }
+.facts dd { font-weight: 560; }
+
+.route { display: flex; margin: 18px 0 0; padding: 0; list-style: none; }
+.route li { position: relative; flex: 1; padding-top: 24px; font-size: 14px; line-height: 1.2; color: var(--dim); }
+.route li:last-child { flex: 0 1 auto; }
+.route i { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border: 3px solid #55534a; border-radius: 6px; background: var(--panel-2); transition: background 0.25s, border-color 0.25s; }
+.route li:not(:last-child)::before { content: ""; position: absolute; top: 6.500px; left: 8px; width: 100%; height: 3px; background: linear-gradient(90deg, var(--c) 50%, #55534a 50%) 100% 0 / 200% 100%; transition: background-position 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.route li[data-state="past"]::before { background-position: 0 0; }
+.route [data-state="past"] i { border-color: var(--c); background: var(--c); }
+.route [data-state="now"] i { border-color: #f3f2dd; }
+.route [data-state="now"] { color: #f3f2dd; font-weight: 680; }
+
+.record { flex: 1; min-height: 88px; margin-top: 18px; }
+.record p { color: var(--dim); font-size: 14px; }
+.record ul { margin-top: 3px; }
+.record li { display: grid; grid-template-columns: 4.9em minmax(0, 1fr); gap: 8px; padding: 2px 0; }
+.record time { color: var(--dim); }
+.fresh { animation: write 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fresh span { font-weight: 640; }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.act { align-self: start; min-width: 132px; min-height: 48px; margin-top: 14px; }
+
+@container screen (min-width: 600px) {
+  .app { grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.98fr) minmax(0, 1.24fr); min-height: 430px; }
+  .rail { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+}
+@container screen (min-width: 480px) and (max-width: 599.980px) {
+  .rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container screen (max-width: 599.980px) {
+  .upnext, .list .other { display: none; }
+}
+/* phones: the same day on fewer lines. Who asked and when is in the record underneath, so the list keeps only titles */
+@media (max-width: 700px) {
+  .rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rail button { gap: 4px; padding: 5px 5px 5px 9px; font-stretch: 82%; }
+  .rail small { min-width: 22px; height: 22px; padding-inline: 4px; border-radius: 7px; }
+  .list { gap: 0; }
+  .list button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding-block: 6px; border-radius: 14px; }
+  .list button:not([data-done="true"]) small { display: none; }
+  .detail { padding: 16px; border-radius: 20px; }
+  .title { font-size: 27px; }
+  .facts { gap: 3px; margin-top: 10px; }
+  .route { margin-top: 14px; }
+  .record { min-height: 72px; margin-top: 12px; }
+  .act { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail, .fresh { animation: none; }
+  .route i, .route li::before { transition: none !important; }
+}

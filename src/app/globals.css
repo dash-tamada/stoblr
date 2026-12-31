@@ -1,0 +1,362 @@
+/* Stoblr is ink and cream. Colour belongs to the products: each one brings its own. */
+:root {
+  color-scheme: light;
+  --ink: #0b0b0b;
+  --cream: #f3f2dd;
+  --dash: #9a6bff;
+  --hypercut: #22d3ff;
+  --tm360: #fbbf24;
+  --gutter: clamp(18px, 3.2vw, 60px);
+  --slit: clamp(12px, 1.5vw, 22px);
+  --stop: clamp(18px, 7vw, 128px);
+  --round: clamp(30px, 5vw, 80px);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--cream); }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 430 clamp(17px, 1.24vw, 21px) / 1.5 var(--archivo), Arial, sans-serif;
+  overflow-x: clip;
+  position: relative;
+}
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3, .mess-big, .next b {
+  font-weight: 880;
+  font-stretch: 66%;
+  line-height: 0.96;
+  letter-spacing: -0.004em;
+  word-spacing: 0.07em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; }
+svg { display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--cream); }
+.hero ::selection, .stubborn ::selection, .end ::selection { background: var(--cream); color: var(--ink); }
+/* line-by-line reveals clip each line; give descenders room */
+.ln { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.ln-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+
+.skip { position: fixed; left: var(--gutter); top: -80px; z-index: 30; padding: 12px 18px; background: var(--cream); color: var(--ink); }
+.skip:focus { top: 12px; }
+
+.btn {
+  display: inline-block;
+  padding: 0.86em 1.4em 0.9em;
+  border-radius: 0.95em;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 680;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: border-radius 0.3s var(--out), transform 0.3s var(--out);
+}
+.btn:hover { border-radius: 0.2em; }
+.btn:active { transform: scale(0.97); }
+.hero .btn, .end .btn { background: var(--cream); color: var(--ink); }
+.btn-big { font-size: clamp(19px, 1.9vw, 32px); overflow-wrap: anywhere; }
+
+/* ---------- the robot's canvas ---------- */
+.stage { position: fixed; inset: 0; z-index: 5; overflow: clip; pointer-events: none; visibility: hidden; }
+.robot-flows .stage { position: absolute; }
+.stage canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.robot-on .stage { visibility: visible; }
+.robot-on [data-spot] > .face { visibility: hidden; }
+.robot-on [data-spot] > .face * { animation: none; }
+.robot-flows [data-spot]:not([data-here]) > .face { visibility: visible; }
+.on-robot, .on-robot * { cursor: pointer; }
+
+/* ---------- the flat face (logo, icons, and the stand-in when 3D can't run) ---------- */
+.face { width: 100%; height: auto; overflow: visible; --cut: var(--ink); }
+.ear, .cut { transform-box: fill-box; }
+.visor { transform-box: view-box; transform-origin: 163px 64px; }
+.tile { transform-box: fill-box; transform-origin: 50% 50%; animation: tile 3.6s calc(var(--i) * 0.9s) infinite; }
+@keyframes tile { 0%, 24%, 100% { transform: none; } 6%, 17% { transform: scaleY(1.75); } }
+.face[data-mood="cut"] .jaw { animation: slip 3.4s infinite; }
+@keyframes slip { 0%, 46%, 100% { transform: none; } 50%, 90% { transform: translateX(26px); } }
+.scanner { animation: scan 5s ease-in-out infinite alternate; }
+@keyframes scan { 0%, 12% { transform: translateX(-55px); } 48%, 58% { transform: none; } 88%, 100% { transform: translateX(55px); } }
+.wordmark { width: 100%; height: auto; overflow: visible; }
+
+/* ---------- header ---------- */
+.top {
+  position: fixed; z-index: 20; top: clamp(10px, 1.4vw, 22px); left: var(--gutter); right: var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  --a: var(--ink); --b: var(--cream);
+  pointer-events: none;
+}
+[data-head="ink"] .top { --a: var(--cream); --b: var(--ink); }
+.top { transition: transform 0.4s var(--out); }
+[data-tuck] .top:not(:focus-within) { transform: translateY(calc(-100% - 40px)); }
+.logo, .top nav { pointer-events: auto; background: var(--a); color: var(--b); border-radius: 20px; transition: background 0.35s, color 0.35s; }
+.logo { display: flex; align-items: center; gap: 11px; height: 56px; padding: 0 18px 0 14px; text-decoration: none; }
+.logo .face { width: 44px; --cut: var(--a); }
+.logo .face [fill="var(--cut)"] { transition: fill 0.35s; }
+.logo .wordmark { width: 82px; }
+.top nav { display: flex; align-items: center; height: 56px; padding: 6px; font-weight: 620; font-size: 17px; }
+.top nav a { display: grid; align-items: center; height: 100%; padding: 0 16px; border-radius: 14px; text-decoration: none; }
+.top nav a:hover { background: color-mix(in srgb, var(--b) 16%, transparent); }
+.top nav .top-mail { background: var(--b); color: var(--a); transition: background 0.35s, color 0.35s, border-radius 0.3s var(--out); }
+.top nav .top-mail:hover { background: var(--b); border-radius: 4px; }
+.top nav .narrow { display: none; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template: "text spot" 1fr "word word" auto / minmax(0, 1.12fr) minmax(0, 1fr);
+  min-height: 100svh;
+  padding-top: clamp(76px, 7vw, 108px);
+  color: var(--cream);
+  overflow: hidden;
+}
+.hero-ink { position: absolute; inset: 0; background: var(--ink); }
+.hero-text { position: relative; grid-area: text; align-self: center; padding: 8px 0 clamp(18px, 3.4svh, 56px) var(--gutter); }
+.hero h1 { font-size: clamp(46px, min(6vw, 9.6svh), 120px); max-width: 11.5em; }
+.hero-text p { max-width: 33em; margin: min(1.3em, 2.6svh) 0 min(1.5em, 3svh); }
+.hero-spot { --word: calc((100vw - 2 * var(--gutter)) * 0.2521 + clamp(18px, 2.4vw, 36px)); position: relative; grid-area: spot; align-self: end; justify-self: end; margin: 0 calc(var(--gutter) + 1vw) clamp(14px, 2.4svh, 30px) 0; width: min(100%, max(300px, (100svh - var(--word) - 128px) * 1.3145)); }
+.hero-word { position: relative; grid-area: word; padding: 0 var(--gutter) clamp(18px, 2.4vw, 36px); }
+.hero-word path { transition: transform 0.5s var(--out); }
+.hero-word path:hover { transform: translateY(-5px); transition-duration: 0.12s; }
+
+/* opening: the logo builds itself on its tile, then the tile grows into the page. `intro-live` is the moment of the swap */
+.intro-tile { display: none; }
+.intro .intro-tile { position: absolute; inset: 0; margin: auto; display: block; width: min(300px, 62vw, 50svh); aspect-ratio: 412.6 / 488.6; background: var(--ink); }
+.intro:not(.intro-live) :is(.stage, .hero-ink, .hero-word, .hero-spot), .intro-live .intro-tile { visibility: hidden; }
+/* the printed face melts into the solid one, so the change of shape can't be seen */
+.intro-live.robot-on .intro-face { visibility: visible; z-index: 6; animation: melt 0.45s linear both; }
+@keyframes melt { from { opacity: 1; } to { opacity: 0; } }
+.intro-face { position: absolute; left: 10.49%; width: 79.01%; top: 13.26%; aspect-ratio: 326 / 248; }
+.intro-word { position: absolute; left: 10.49%; width: 79.01%; top: 70.57%; aspect-ratio: 326 / 82.2; }
+.it { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--cream); }
+.it-cut-r, .it-cut-l, .it-visor { fill: var(--ink); }
+.intro .it-head { animation: land 0.6s 0.1s var(--out) both; }
+.intro .it-ear-l { animation: ear-l 0.4s 0.5s var(--out) both; }
+.intro .it-ear-r { animation: ear-r 0.4s 0.5s var(--out) both; }
+.intro .it-visor { animation: open 0.38s 0.72s var(--out) both; }
+.intro .it-cut-r { animation: slice 0.22s 0.96s cubic-bezier(0.7, 0, 0.3, 1) both; }
+.intro .it-cut-l { animation: slice 0.34s 1.12s cubic-bezier(0.7, 0, 0.3, 1) both; }
+.intro .it-letter { animation: rise 0.7s calc(0.55s + var(--i) * 0.07s) var(--out) both; }
+@keyframes land { from { transform: translateY(-18.5%) scale(0.86, 1.1); opacity: 0; } 55% { transform: scale(1.05, 0.93); opacity: 1; } }
+@keyframes ear-l { from { transform: translateX(14%); } }
+@keyframes ear-r { from { transform: translateX(-14%); } }
+@keyframes open { from { transform: scaleY(0); } }
+@keyframes slice { from { transform: scaleX(0); } }
+@keyframes rise { from { transform: translateY(56%); opacity: 0; } }
+.intro .hero-text { visibility: hidden; }
+.intro .top { opacity: 0; }
+.intro.intro-text .hero-text { visibility: visible; }
+.intro.intro-text .hero-text > * { animation: up 0.9s var(--out) both; }
+.intro.intro-text .hero-text > :nth-child(2) { animation-delay: 0.1s; }
+.intro.intro-text .hero-text > :nth-child(3) { animation-delay: 0.18s; }
+.intro.intro-text .top { opacity: 1; transition: opacity 0.5s; }
+@keyframes up { from { transform: translateY(44px); opacity: 0; } }
+/* ---------- the mess goes in, the products come out ---------- */
+.mess { background: var(--cream); }
+.mess-in { display: grid; gap: clamp(36px, 6vw, 80px); padding: clamp(84px, 12vw, 190px) var(--gutter); }
+.mess h2 { font-size: clamp(42px, 6vw, 122px); }
+.mess-big { font-size: clamp(34px, 4.6vw, 92px); }
+.mess-two { display: grid; gap: 1.3em; }
+.mess-two p:last-child { max-width: 36em; }
+.mess-spot { width: min(68vw, 480px); margin-left: auto; }
+.pinned .mess { height: 460vh; }
+.pinned .mess-in { position: sticky; top: 0; height: 100vh; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 0 4vw; padding-block: 90px 40px; overflow: clip; }
+.pinned .mess-one, .pinned .mess-two { grid-area: 1 / 1; }
+.pinned .mess h2 { font-size: min(5.5vw, 9.6vh); }
+.pinned .mess-big { font-size: min(4.3vw, 7.4vh); }
+.pinned .mess-spot { grid-area: 1 / 2; width: min(29vw, 52vh); margin: 0 auto 0 27%; }
+
+/* ---------- products: each colour is cut in the way the logo is ---------- */
+.on-dash { --on: var(--dash); }
+.on-hypercut { --on: var(--hypercut); }
+.on-tm360 { --on: var(--tm360); }
+.scene { position: relative; }
+.wipe { display: none; }
+.pinned .wipe { display: block; position: absolute; inset: 0; }
+.wipe i { position: absolute; inset: 0; background: var(--on); transform: scale(0); transform-origin: 0 0; will-change: transform; }
+.pinned .scene-in:not(.arrived) { background: none; pointer-events: none; } /* it already lies over the section before, so let clicks through */
+.pinned .arrived .wipe { display: none; }
+.pinned .scene-col, .pinned .scene-col > * { position: relative; }
+.pinned .scene-name, .pinned .scene-text, .pinned .scene-screen { will-change: transform; }
+.day-part { position: relative; }
+.day-off { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.day-off > div { position: sticky; top: 34vh; width: 300px; height: 228px; margin-left: calc(100vw + 260px); }
+.scene-mark { position: absolute; top: 0; }
+.scene-in { display: grid; gap: clamp(26px, 4vw, 50px); padding: clamp(84px, 10vw, 120px) var(--gutter) clamp(48px, 7vw, 90px); background: var(--on); }
+.scene .face, .product .face { --cut: var(--on); }
+.mess .face { --cut: var(--cream); }
+.scene-name { font-size: clamp(84px, 24vw, 330px); line-height: 0.78; letter-spacing: -0.015em; word-spacing: 0; }
+.scene-spot { width: min(72vw, 420px); margin: 6vw auto 4vw; }
+.scene-text h3 { font-size: clamp(34px, 3.7vw, 76px); }
+.scene-text p { max-width: 34em; margin: 0.9em 0 1.3em; }
+
+.scene-col { display: contents; }
+
+/* One column: name, words, then the demo with the robot sitting on its top edge. The demo starts
+   below the fold and the column rides up until it fills the screen (Choreo.tsx moves it). */
+.pinned .products { position: relative; }
+.pinned .scene { height: 450vh; margin-top: -200vh; pointer-events: none; }
+.pinned .scene:last-child { height: 340vh; }
+.pinned .scene-mark { top: 132vh; }
+.pinned .scene-in { display: block; position: sticky; top: 0; height: 100vh; padding: 0; pointer-events: auto; overflow: clip; }
+.pinned .scene-col {
+  --robot: 24vh;
+  display: grid; grid-template-areas: "name" "text" "spot" "screen"; grid-template-columns: minmax(0, 1fr); justify-items: center;
+  padding: clamp(76px, 10.5vh, 116px) var(--gutter) 0; text-align: center; will-change: transform;
+}
+.pinned .scene-name { grid-area: name; font-size: min(15vw, 26vh); line-height: 0.76; padding-top: 0.05em; }
+.pinned .scene-text { grid-area: text; margin-top: 3vh; }
+/* room for the tails of the y and the p */
+.pinned .on-hypercut .scene-name { font-size: min(14vw, 23vh); }
+.pinned .on-hypercut .scene-text { margin-top: 7.4vh; }
+.pinned .scene-text h3 { font-size: min(3.5vw, 5.6vh); }
+.pinned .scene-text p { max-width: 44em; margin: 0.8em auto 1.1em; font-size: min(1em, 2.3vh); }
+.pinned .scene-spot { grid-area: spot; width: calc(var(--robot) * 326 / 248); aspect-ratio: 326 / 248; margin: max(5vh, (100vh - 780px) * 0.3) 0 -3px; transform-origin: 50% 100%; }
+.pinned .scene-screen { grid-area: screen; width: min(clamp(640px, calc((80vh - 364px) * 2.97), 1180px), 100%); }
+/* ---------- stubborn ---------- */
+.stubborn { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 5vw; padding: clamp(90px, 12vw, 220px) var(--gutter); background: var(--ink); color: var(--cream); }
+.stubborn h2 { font-size: clamp(30px, 2.7vw, 50px); max-width: 9em; }
+.say { padding: clamp(44px, 15vh, 170px) 0 0; }
+.say h3 { font-size: clamp(44px, 7vw, 148px); }
+.say p { max-width: 27em; margin-top: 1em; }
+.say h3, .say p { transition: opacity 0.45s; }
+.pinned .say:not(.say-on) h3 { opacity: 0.3; }
+.pinned .say:not(.say-on) p { opacity: 0.55; }
+.stubborn-side { position: relative; }
+.stubborn-spot { position: sticky; top: calc(50vh - 14vw); width: min(100%, 31vw); margin: 12vh auto; }
+
+/* ---------- contact and footer ---------- */
+.end { position: relative; display: grid; justify-items: center; padding: clamp(84px, 9vw, 160px) var(--gutter) 0; background: var(--ink); color: var(--cream); text-align: center; overflow: hidden; }
+.end h2 { font-size: clamp(50px, min(8.6vw, 15vh), 180px); max-width: 8.6em; }
+.end > p { margin: 1.4em 0 1.5em; max-width: 30em; }
+.end-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: clamp(26px, 3vw, 48px) 0 clamp(10px, 2vw, 30px); }
+.end-links a { padding: 0.5em 1em 0.55em; border-radius: 0.9em; background: var(--on); color: var(--ink); font-weight: 720; line-height: 1.1; text-decoration: none; transition: border-radius 0.3s var(--out); }
+.end-links a:hover { border-radius: 0.2em; }
+.peek { --w: min(58vw, 92vh, 980px); grid-column: 1 / -1; justify-self: center; width: var(--w); height: calc(var(--w) * 0.33); margin-top: clamp(10px, 1.6vw, 40px); }
+
+/* ---------- product pages ---------- */
+.product { background: var(--on); }
+.product-top { display: grid; justify-items: center; align-content: center; min-height: 100svh; padding: clamp(80px, 10.5svh, 124px) var(--gutter) clamp(30px, 5svh, 60px); text-align: center; }
+.product-top h1 { font-size: min(40vw, 29svh); line-height: 0.76; letter-spacing: -0.018em; word-spacing: 0; }
+.product-hypercut h1 { font-size: min(26vw, 35svh); }
+.product-spot { width: min(62vw, 30svh); margin: clamp(22px, 3.8svh, 48px) 0 clamp(18px, 3.2svh, 40px); }
+.product-top h2 { font-size: clamp(36px, min(4.8vw, 8svh), 96px); }
+.product-top p { max-width: 38em; margin: 1em 0 1.3em; }
+.product-screen { padding: 0 var(--gutter) clamp(56px, 8vw, 140px); text-align: left; }
+.product .product-screen > * { width: 100%; max-width: 1240px; margin-inline: auto; }
+.can { padding: clamp(64px, 9vw, 170px) var(--gutter); background: var(--ink); color: var(--cream); text-align: center; }
+.can-one + .can-one { margin-top: clamp(84px, 12vw, 220px); }
+.can-one h2 { font-size: clamp(64px, 13vw, 260px); color: var(--on); }
+.can-one li { padding: 0.16em 0; font-size: clamp(22px, 2.7vw, 50px); font-weight: 640; font-stretch: 78%; line-height: 1.2; text-wrap: balance; }
+.can-one ul { margin-top: clamp(20px, 2.6vw, 50px); }
+/* the last word on each product: one paragraph, filled in as it is read */
+.about { padding: clamp(96px, 13vw, 260px) var(--gutter); text-align: center; }
+.about p { max-width: 27em; margin-inline: auto; font-size: clamp(23px, 2.95vw, 60px); font-weight: 640; font-stretch: 84%; line-height: 1.32; letter-spacing: -0.008em; text-wrap: pretty; }
+.about .word { color: rgb(11 11 11 / 0.32); transition: color 0.25s; }
+.about .read { color: var(--ink); }
+.next { display: grid; justify-items: center; gap: 4px; padding: clamp(40px, 6vw, 110px) var(--gutter); background: var(--on); text-align: center; text-decoration: none; }
+.next .face { --cut: var(--on); order: -1; width: clamp(110px, 13vw, 240px); margin-bottom: clamp(14px, 2vw, 34px); transition: transform 0.5s var(--out); }
+.next:hover .face { transform: translateY(-12px) rotate(-4deg); }
+.next span { font-weight: 640; }
+.next b { font-size: clamp(76px, 17vw, 340px); line-height: 0.86; letter-spacing: -0.015em; }
+.lost { display: grid; place-content: center; justify-items: start; gap: 18px; min-height: 100svh; padding: 90px var(--gutter) var(--gutter); background: var(--ink); color: var(--cream); }
+.lost-spot { width: min(60vw, 360px); margin-bottom: 20px; }
+.lost h1 { font-size: clamp(48px, 8vw, 130px); }
+.lost .btn { background: var(--cream); color: var(--ink); }
+
+@media (max-width: 999px), (max-height: 659px) {
+  .scene-screen { max-width: 820px; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template: "text" auto "spot" 1fr "word" auto / minmax(0, 1fr); padding-top: 92px; }
+  .hero-text { padding: 18px var(--gutter) 30px; }
+  /* face and name at one width: the logo itself, full size */
+  .hero-spot { width: auto; justify-self: stretch; margin: 0 var(--gutter) 30px; }
+  .hero h1 { font-size: clamp(46px, 12.4vw, 92px); }
+  .stubborn, .end { grid-template-columns: minmax(0, 1fr); }
+  .stubborn-side { order: -1; }
+  .stubborn-spot { position: static; width: min(64vw, 380px); margin: 0 auto 20px; }
+  .peek { --w: 88vw; height: calc(var(--w) * 0.4); }
+  .top nav .wide { display: none; }
+  .top nav .narrow { display: grid; }
+}
+@media (max-width: 560px) {
+  .logo .wordmark { display: none; }
+  .logo, .top nav { height: 52px; border-radius: 17px; }
+  .logo { padding-inline: 12px; }
+  .top nav { font-size: 16px; }
+  .top nav a { padding: 0 11px; border-radius: 12px; }
+}
+/* ---------- phones and tablets: the same pages, smaller and shorter ---------- */
+@media (max-width: 700px) {
+  .top nav { padding-block: 4px; }
+  .top nav a { padding-inline: clamp(5px, 5.8vw - 12.6px, 11px); white-space: nowrap; }
+  .hero { padding-top: 80px; }
+  .hero-text { padding: 14px var(--gutter) 0; }
+  .hero h1 { font-size: clamp(42px, 12.2vw, 72px); }
+  /* he stands on the name: in the middle when there's room under the button, beside it when there isn't */
+  .hero-spot { --w: clamp(130px, (100svh - 540px) * 1.3, min(54vw, 290px)); justify-self: end; width: var(--w); margin: -44px clamp(var(--gutter) + 8px, (100svh - 700px) * 2.4, 50vw - var(--w) / 2) 16px 0; }
+  .hero-word { padding-bottom: 20px; }
+  /* the working screens are on the product pages, one tap away */
+  .scene-screen { display: none; }
+  .scene-in { gap: 0; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  /* small enough that he and the whole name are on the first screen */
+  .hero-spot { --w: clamp(180px, (100svh - 740px) * 1.2, min(52vw, 420px)); justify-self: center; width: var(--w); margin: 0 0 20px; }
+}
+@media (max-width: 999.980px) {
+  .mess-in { gap: clamp(26px, 6.8vw, 48px); padding-block: 64px 60px; }
+  .mess h2 { font-size: clamp(34px, 9.6vw, 56px); }
+  .mess-big { font-size: clamp(27px, 7.4vw, 44px); }
+  .mess-two { gap: 1em; }
+  .mess-two p:last-child, .scene-text p, .say p, .end > p { font-size: 16px; }
+  .mess-spot { width: min(42vw, 230px); margin-right: 5vw; }
+
+  .scene-in { padding-block: 58px 54px; }
+  .scene-name { font-size: min(18.4vw, 112px); }
+  .scene-spot { width: min(42vw, 230px); margin: 32px auto 32px; }
+  .scene-text h3 { font-size: clamp(30px, 8.2vw, 50px); }
+  .scene-text p { margin: 0.8em 0 1.2em; }
+
+  /* he leaves once his last box is off the top, and is already in the next one when it comes up */
+  .day-part > .day-off { bottom: 94vh; }
+  .day-part > .day-off > div { margin-top: 54vh; }
+  .stubborn, .end { margin-top: -1px; } /* two dark sections that meet on part of a pixel show a hairline */
+  .stubborn { gap: 0; padding-block: 60px 60px; }
+  .stubborn-spot { width: min(38vw, 210px); margin-bottom: 26px; }
+  .stubborn h2 { max-width: none; font-size: 24px; }
+  .say { padding-top: 28px; }
+  .say h3 { font-size: clamp(33px, 9vw, 56px); }
+  .say p { margin-top: 0.6em; }
+
+  .end { padding-top: 64px; }
+  .end h2 { font-size: clamp(40px, 11.4vw, 68px); }
+  .end > p { margin: 1em 0 1.3em; }
+  .end-links { margin: 22px 0 6px; }
+  .end-links a { display: grid; align-items: center; min-height: 44px; }
+  .peek { --w: min(45vw, 250px); height: calc(var(--w) * 0.42); margin-top: 18px; }
+
+  .product-top { min-height: 0; padding-block: 88px 44px; }
+  .product-top h1 { font-size: min(19vw, 116px); }
+  .product-spot { width: min(43vw, 230px); margin: 30px 0 32px; }
+  .product-top h2 { font-size: clamp(32px, 9vw, 54px); }
+  .product-top p { margin: 0.8em 0 1.2em; }
+  .product-screen { padding-bottom: 56px; }
+  .about { padding-block: 56px; }
+  .about p { font-size: clamp(18px, 4.75vw, 26px); line-height: 1.4; }
+  .next { padding-block: 28px 32px; }
+  .next .face { width: 84px; }
+  .next b { font-size: min(18.4vw, 112px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

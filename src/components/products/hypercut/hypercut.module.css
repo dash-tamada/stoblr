@@ -1,0 +1,140 @@
+/* One unit is 1/900 of the screen's height, held back on narrow screens. The timeline is measured in it. */
+.page { container-type: inline-size; --u: min(0.1111svh, 0.0735cqw); }
+
+/* ---------- a word cut in two, the way the logo is ---------- */
+/* Both halves hold the whole word and show only their side of the cut, 0.2em above the baseline. */
+.half { position: relative; margin: 0; overflow: hidden; font-weight: 880; font-stretch: 66%; line-height: 1; letter-spacing: -0.018em; word-spacing: 0; white-space: nowrap; text-align: center; }
+.half > span { position: absolute; left: 0; right: 0; }
+.halfA { height: 0.558em; }
+.halfA > span { bottom: -0.366em; transform: translateX(-0.015em); }
+.halfB { height: 0.42em; }
+.halfB > span { top: -0.634em; transform: translateX(0.045em); }
+
+/* ---------- opening ---------- */
+.open { position: relative; background: var(--on); --n: min(calc((100cqw - 2 * var(--gutter)) / 3.4), 49svh); }
+.stage { position: relative; overflow: clip; padding-top: 96px; }
+.spot { width: min(58cqw, 34svh, 320px); margin: 0 auto 14px; }
+.open .halfA, .open .halfB { font-size: var(--n); }
+.open .halfA { margin-bottom: 0.022em; animation: slice-a 0.5s 0.62s var(--out) backwards; }
+.open .halfB { margin-top: 0.022em; animation: slice-b 0.6s 0.62s var(--out) backwards; }
+@keyframes slice-a { from { transform: translateY(0.022em); } }
+@keyframes slice-b { from { transform: translate(-0.06em, -0.022em); } }
+.lower { position: relative; text-align: center; }
+/* the blade */
+.lower::before { content: ""; position: absolute; z-index: 1; inset: -3px 0 auto; height: 6px; background: var(--cream); transform: scaleX(0); animation: blade 0.7s 0.2s cubic-bezier(0.7, 0, 0.3, 1); }
+@keyframes blade { 0% { transform: scaleX(0); transform-origin: 0 50%; } 58% { transform: scaleX(1); transform-origin: 0 50%; } 59% { transform: scaleX(1); transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
+.say { display: grid; justify-items: center; align-content: center; padding: 10px var(--gutter) 56px; }
+.say h2 { font-size: clamp(38px, min(5cqw, 8.2svh), 96px); }
+.say p { max-width: 45em; margin: 0.9em 0 1.25em; }
+.under { padding: clamp(40px, 7cqw, 90px) var(--gutter); background: var(--cream); }
+.demo { max-width: 1180px; margin-inline: auto; }
+.mark { position: absolute; top: 78svh; }
+
+/* ---------- timeline ---------- */
+.time { position: relative; background: var(--on); }
+.wide { display: none; }
+.said { font-family: var(--archivo), Arial, sans-serif; font-weight: 880; font-stretch: 66%; letter-spacing: -0.018em; }
+.tongue { font-family: "Nirmala UI", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", "Kohinoor Telugu", "Kohinoor Devanagari", "Tamil Sangam MN", sans-serif; font-weight: 700; }
+
+/* stacked: phones, reduced motion, no JavaScript */
+.timeStage { display: flow-root; }
+.handle { width: min(46cqw, 240px); margin: clamp(48px, 9cqw, 90px) auto 0; }
+.tall { padding: 0 var(--gutter) clamp(40px, 8cqw, 90px); }
+.group { max-width: 760px; margin-inline: auto; padding-top: clamp(30px, 7cqw, 70px); text-align: center; }
+.group h2 { font-size: clamp(88px, 27cqw, 230px); line-height: 0.8; letter-spacing: -0.018em; }
+.group h2[data-long] { font-size: clamp(74px, 23.5cqw, 200px); }
+.reel { margin-top: clamp(22px, 5cqw, 44px); border-radius: clamp(30px, 8cqw, 60px); overflow: hidden; background: var(--ink); color: var(--cream); }
+.reel[data-paper] { background: var(--cream); color: var(--ink); }
+.reel li { padding: clamp(18px, 5cqw, 40px); }
+.reel li + li { padding-top: 0; }
+.reel[data-footage] li { padding: 0; }
+.still { width: 100%; height: auto; max-height: 62svh; overflow: hidden; }
+.reel[data-footage] .still { max-height: none; }
+.reel p { max-width: 24em; margin: clamp(12px, 3cqw, 22px) auto 0; font-size: clamp(20px, 5.4cqw, 30px); font-weight: 680; font-stretch: 82%; line-height: 1.2; text-wrap: balance; }
+.reel[data-footage] p { margin-top: 0; padding: clamp(14px, 3.6cqw, 24px) 18px clamp(24px, 6cqw, 40px); max-width: none; }
+
+@media (min-width: 1000px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* the page opens along the cut, and the editor is behind it */
+  .open { height: 255svh; --rw: min(calc(var(--n) * 0.7), 31svh); --rt: 2svh; --cut: calc(var(--rt) + var(--rw) * 0.82 + 2.8svh + var(--n) * 0.331); } /* his jaw ends at 0.81 of his width; then clear air above the letters */
+  .stage { position: sticky; top: 0; height: 100svh; padding: 0; background: var(--cream); }
+  .spot { position: absolute; z-index: 3; left: 50%; top: var(--rt); width: var(--rw); margin: 0 0 0 calc(var(--rw) / -2); transform-origin: 50% 0; pointer-events: none; }
+  .upper { position: absolute; z-index: 2; inset: 0 0 auto; height: calc(var(--cut) + 6px); background: var(--on); } /* tucked under the lower half, so no line shows between them */
+  .upper .halfA { position: absolute; left: 0; right: 0; bottom: 6px; }
+  .lower { position: absolute; z-index: 2; inset: var(--cut) 0 0; display: flex; flex-direction: column; background: var(--on); }
+  .upper, .lower { will-change: transform; }
+  .lower .halfB { flex: none; }
+  .say { flex: 1; padding-bottom: 3svh; }
+  .under { position: absolute; z-index: 1; inset: 0; display: grid; align-content: center; padding-block: 11svh 0; }
+  .demo { width: min(clamp(640px, calc((88svh - 371px) * 3.155), 1180px), 100%); transform: translateY(110svh); will-change: transform; } /* its own layer: drawn once, then only moved */
+
+  /* the strip */
+  .time { height: calc(100svh + var(--u) * var(--run)); }
+  .timeStage { position: sticky; top: 0; height: 100svh; overflow: clip; contain: paint; }
+  .tall { display: none; }
+  .wide { display: block; position: absolute; inset: calc(50% - var(--u) * 450) 0 auto; height: calc(var(--u) * 900); }
+  .handle { position: absolute; z-index: 3; left: 50%; top: calc(50% - var(--u) * 438); width: calc(var(--u) * 172); margin: 0 0 0 calc(var(--u) * -86); }
+}
+.unit { position: absolute; width: calc(var(--u) * 1000); height: 0; visibility: hidden; }
+.world { position: absolute; left: 50%; top: 0; width: 0; height: 100%; will-change: transform; }
+.ruler { position: absolute; left: calc(var(--u) * -1200); top: calc(var(--u) * 104); width: calc(var(--u) * 17600); height: calc(var(--u) * 42); border-bottom: calc(var(--u) * 4) solid var(--ink); }
+.ruler::before { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--u) * 26); background: repeating-linear-gradient(90deg, var(--ink) 0 calc(var(--u) * 3), transparent 0 calc(var(--u) * 150)), repeating-linear-gradient(90deg, var(--ink) 0 calc(var(--u) * 2.4), transparent 0 calc(var(--u) * 30)) 0 100% / 100% 42% no-repeat; }
+.ruler span { position: absolute; left: calc(var(--u) * (var(--x) + 9)); bottom: calc(var(--u) * 14); font-size: max(15px, calc(var(--u) * 17)); font-weight: 640; line-height: 1; font-variant-numeric: tabular-nums; }
+.name { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * 459); width: 0; height: 0; font-size: calc(var(--u) * var(--font)); }
+.name .half { position: absolute; left: calc(var(--em) * -0.55em); width: calc(var(--em) * 1.1em); }
+.name .halfA { top: -0.41em; height: 0.566em; } /* runs 0.008em under the lower half, so a whole word shows no line */
+.name .halfB { top: 0.148em; }
+.name .halfA > span, .name .halfB > span { transform: none; }
+.name .halfA > span { bottom: -0.358em; }
+.clip { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * 164); width: calc(var(--u) * var(--w)); height: calc(var(--u) * 590); border-radius: calc(var(--u) * 56); background: var(--ink); overflow: hidden; }
+.clip[data-paper] { background: var(--cream); }
+.bare { background: none; }
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shot { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * 26); width: calc(var(--u) * var(--w)); height: calc(var(--u) * 470); max-width: none; overflow: visible; }
+/* the finished picture shows only to the left of the playhead */
+.graded { position: absolute; left: 0; top: calc(var(--u) * 164); width: 50%; height: calc(var(--u) * 590); overflow: hidden; }
+.graded .world { left: 100%; }
+.graded .clip { top: 0; }
+.sound { position: absolute; left: calc(var(--u) * var(--x)); top: calc(var(--u) * 778); width: calc(var(--u) * var(--w)); height: calc(var(--u) * 80); background: var(--wave) 0 50% / calc(var(--u) * 640) 100% repeat-x; }
+.playhead { position: absolute; left: 50%; top: calc(var(--u) * 132); width: calc(var(--u) * 13); height: calc(var(--u) * 738); margin-left: calc(var(--u) * -6.5); border: calc(var(--u) * 3.5) solid var(--ink); border-radius: calc(var(--u) * 7); background: var(--cream); }
+.group .sr, .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.caps { position: absolute; inset: calc(var(--u) * 655) 0 auto; height: calc(var(--u) * 92); }
+.caps li {
+  position: absolute; left: 50%; top: 50%; padding: 0.42em 0.85em 0.48em; border-radius: 0.72em; background: var(--ink); color: var(--cream);
+  font-size: max(19px, calc(var(--u) * 37)); font-weight: 700; font-stretch: 82%; line-height: 1.1; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, -32%); transition: opacity 0.12s linear, transform 0.32s var(--out);
+}
+.caps li[data-on] { opacity: 1; transform: translate(-50%, -50%); }
+
+/* phones: one good picture for each part, three for cutting by text, and the rest as lines */
+@media (max-width: 700px) {
+  .open { --n: min(20cqw, 118px); }
+  .stage { padding-top: 84px; }
+  .spot { width: min(43cqw, 230px); margin-bottom: 16px; }
+  .say { padding: 12px var(--gutter) 48px; }
+  .say h2 { font-size: clamp(32px, 9cqw, 54px); }
+  .say p { margin: 0.8em 0 1.2em; font-size: 16px; }
+  .under { padding-block: 28px 36px; }
+
+  .handle { width: min(38cqw, 230px); margin-top: 40px; }
+}
+@media (min-width: 701px) and (max-width: 999.980px) { .handle { width: 250px; margin-top: 56px; } }
+/* the stacked page, on phones, tablets and with motion off: small pictures, the rest as one line each */
+.tall { padding-bottom: 8px; }
+.group { padding-top: 38px; }
+.group h2 { font-size: min(18.6cqw, 112px); }
+.group h2[data-long] { font-size: min(17cqw, 104px); }
+.reel, .reel[data-footage] { margin-top: 18px; padding-bottom: 22px; border-radius: 30px; }
+.reel li { padding: 0 16px; }
+.reel p { margin-top: 9px; font-size: clamp(17px, 4.6cqw, 27px); }
+.still { max-height: none; margin-inline: auto; }
+.still:not([data-phone]) { display: none; }
+.still + p { margin-top: 12px; }
+.reel:not([data-footage]) .still { margin-top: 20px; }
+.reel li + li .still { margin-top: 26px; }
+.still[data-phone="tracks"] { width: min(56cqw, 360px); }
+.still[data-phone="delete"], .still[data-phone="fillers"] { width: min(68cqw, 440px); }
+.still[data-phone="tongues"] { width: min(46cqw, 300px); }
+.still[data-phone="reframe"] { width: min(58cqw, 380px); }
+.reel[data-footage] p { margin: 9px auto 0; padding: 0 16px; }
+.reel[data-footage] .still + p { margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .page * { animation: none !important; transition: none !important; } }

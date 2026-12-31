@@ -1,0 +1,36 @@
+/* The frame all three product screens share. Everything inside sizes itself to the slot, not the page. */
+.slot { container: screen / inline-size; margin: 0; }
+.win {
+  --panel: #171714;
+  --panel-2: #22211d;
+  --dim: #b5b4a2;
+  padding: clamp(14px, 2.6cqw, 20px);
+  border-radius: clamp(26px, 5.6cqw, 42px);
+  background: #0b0b0b;
+  color: #f3f2dd;
+  font-size: 15px;
+  font-weight: 460;
+  line-height: 1.35;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.win ::selection { background: #f3f2dd; color: #0b0b0b; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; padding: 0 6px 12px; }
+.bar b { font-size: 17px; font-weight: 800; font-stretch: 78%; }
+.bar span { color: #b5b4a2; }
+.go {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--c);
+  color: #0b0b0b;
+  font-size: 16px;
+  font-weight: 720;
+  line-height: 1.15;
+  transition: border-radius 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.go:hover { border-radius: 5px; }
+.quiet { background: #302f29; color: #f3f2dd; }
+.hint { margin-top: 12px; padding-inline: 4px; font-size: 15px; font-weight: 580; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .go { transition: none; } }
