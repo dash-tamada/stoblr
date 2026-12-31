@@ -141,12 +141,6 @@ export async function startRobot(canvas: HTMLCanvasElement) {
   };
   // On a page that simply scrolls (phones) the robot waits in one box and hops to the next. Drifting there with the scroll would park it on the words in between.
   const HOP = 520, hop = { from: 0, to: -1, at: -1e9 };
-  // the box the robot is in, or on its way to. On those pages the others show the drawn face, so none looks empty.
-  let home: HTMLElement | null = null;
-  const settleIn = (spot: HTMLElement | null) => {
-    if (spot === home) return;
-    home?.removeAttribute("data-here"); spot?.setAttribute("data-here", ""); home = spot;
-  };
   const scan = () => {
     scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")].flatMap((el) => {
       const spot = el.querySelector<HTMLElement>("[data-spot]");
@@ -238,7 +232,6 @@ export async function startRobot(canvas: HTMLCanvasElement) {
       if (i && !scenes[i].aboard) e = smooth(k);
       hop.to = i;
     }
-    settleIn(flows ? scenes[i].spot : null);
     if (flows !== cur.flows) { cur.flows = flows; root.classList.toggle("robot-flows", flows); }
     const to = poseAt(scenes[i], now), b = box(scenes[i].spot);
     let pose = to;

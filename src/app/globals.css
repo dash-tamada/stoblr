@@ -70,7 +70,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .robot-on .stage { visibility: visible; }
 .robot-on [data-spot] > .face { visibility: hidden; }
 .robot-on [data-spot] > .face * { animation: none; }
-.robot-flows [data-spot]:not([data-here]) > .face { visibility: visible; }
 .on-robot, .on-robot * { cursor: pointer; }
 
 /* ---------- the flat face (logo, icons, and the stand-in when 3D can't run) ---------- */
