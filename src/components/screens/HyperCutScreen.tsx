@@ -101,18 +101,23 @@ export function HyperCutScreen() {
     paint();
   }, [cut, paint]);
 
-  // The one loop. It stops when paused or scrolled away.
+  // The one loop. It stops when paused or scrolled away, and holds the picture while the page is moving: redrawing it then costs the scroll its smoothness.
   useEffect(() => {
     live.current.playing = playing;
     paint();
     if (!playing || !root.current) return;
-    let id = 0, last = 0;
+    let id = 0, last = 0, owed = 0, y = scrollY, still = 0;
     const tick = (now: number) => {
       id = requestAnimationFrame(tick);
       const step = last ? Math.min(0.06, (now - last) / 1000) : 0;
       last = now;
-      if (unseen(root.current)) return;
-      live.current.src += step;
+      if (scrollY !== y) { y = scrollY; still = now + 140; }
+      if (now < still || unseen(root.current)) return;
+      // thirty pictures a second is plenty for a video
+      owed += step;
+      if (owed < 0.03) return;
+      live.current.src += owed;
+      owed = 0;
       paint();
     };
     const io = new IntersectionObserver(([e]) => {
@@ -133,14 +138,14 @@ export function HyperCutScreen() {
   // First time it comes into view: press play, and let the first "um" go as a hint.
   useEffect(() => {
     if (!root.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timer = 0;
+    let timer = 0, y = -1;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
       if (live.current.touched) return;
       setPlaying(true);
       const hint = () => {
-        if (unseen(root.current)) timer = window.setTimeout(hint, 300);
+        if (unseen(root.current) || scrollY !== y) { y = scrollY; timer = window.setTimeout(hint, 300); }
         else if (!live.current.touched) change(new Set([1]), false);
       };
       timer = window.setTimeout(hint, 1500);
